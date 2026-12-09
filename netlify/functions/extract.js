@@ -37,7 +37,12 @@ async function handleExtract(event) {
   if (payload.data.length > 5_000_000) {
     return jsonResponse(413, { ok: false, error: "படம் மிகப் பெரியதாக உள்ளது. தெளிவான சிறிய படத்தைத் தேர்வு செய்யவும்." });
   }
-  if (!process.env.ANTHROPIC_API_KEY) {
+  const provider = process.env.AI_PROVIDER || "claude";
+  if (!["claude", "gemini"].includes(provider)) {
+    return jsonResponse(500, { ok: false, error: "AI சேவை அமைக்கப்படவில்லை. நிர்வாகியைத் தொடர்புகொள்ளவும்." });
+  }
+  const apiKey = provider === "claude" ? process.env.ANTHROPIC_API_KEY : process.env.GEMINI_API_KEY;
+  if (!apiKey) {
     return jsonResponse(500, { ok: false, error: "AI சேவை அமைக்கப்படவில்லை. நிர்வாகியைத் தொடர்புகொள்ளவும்." });
   }
   const prompt = `தமிழ் கையெழுத்து மனுவைப் படித்து, இந்த keys கொண்ட JSON மட்டும் திருப்பவும்: {"பெயர்":"","தொலைபேசி_எண்":"","முகவரி":"","கோரிக்கை_சுருக்கம்":"","துறை":""}. படிக்க முடியாத விவரங்கள் வெறுமையாக இருக்கட்டும்; தொலைபேசி இலக்கங்கள் மட்டும். துறை இவற்றில் ஒன்றாக மட்டும் இருக்க வேண்டும்: ${DEPARTMENTS.join(", ")}. தெரியாவிட்டால் "மற்றவை". விளக்கம் வேண்டாம்.`;
@@ -47,32 +52,56 @@ async function handleExtract(event) {
     const timeout = setTimeout(() => controller.abort(), 30_000);
     let response;
     try {
-      const model = process.env.CLAUDE_MODEL || "claude-haiku-5-5";
-      const requestBody = JSON.stringify({
-        model,
-        max_tokens: 400,
-        temperature: 0,
-        messages: [{
-          role: "user",
-          content: [
-            { type: "image", source: { type: "base64", media_type: payload.mimeType, data: payload.data } },
-            { type: "text", text: prompt }
-          ]
-        }]
-      });
+      const model = provider === "claude"
+        ? process.env.CLAUDE_MODEL || "claude-haiku-5-5"
+        : process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+      const url = provider === "claude"
+        ? "https://api.anthropic.com/v1/messages"
+        : `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+      const requestBody = provider === "claude"
+        ? JSON.stringify({
+            model,
+            max_tokens: 400,
+            messages: [{
+              role: "user",
+              content: [
+                { type: "image", source: { type: "base64", media_type: payload.mimeType, data: payload.data } },
+                { type: "text", text: prompt }
+              ]
+            }]
+          })
+        : JSON.stringify({
+            contents: [{
+              parts: [
+                { inline_data: { mime_type: payload.mimeType, data: payload.data } },
+                { text: prompt }
+              ]
+            }],
+            generationConfig: {
+              responseMimeType: "application/json",
+              maxOutputTokens: 400,
+              temperature: 0,
+              thinkingConfig: { thinkingLevel: "MINIMAL" }
+            }
+          });
       let retries = 0;
       while (true) {
-        response = await fetch("https://api.anthropic.com/v1/messages", {
+        response = await fetch(url, {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-api-key": process.env.ANTHROPIC_API_KEY,
-            "anthropic-version": "2023-06-01"
-          },
+          headers: provider === "claude"
+            ? {
+                "Content-Type": "application/json",
+                "x-api-key": apiKey,
+                "anthropic-version": "2023-06-01"
+              }
+            : {
+                "Content-Type": "application/json",
+                "x-goog-api-key": apiKey
+              },
           body: requestBody,
           signal: controller.signal
         });
-        if (![429, 529].includes(response.status) || retries >= 2) break;
+        if (![429, 503, 529].includes(response.status) || retries >= 2) break;
         await new Promise((resolve) => setTimeout(resolve, (retries + 1) * 1000));
         retries += 1;
       }
@@ -81,6 +110,8 @@ async function handleExtract(event) {
     }
 
     if (!response.ok) {
+      const errorText = await response.text();
+      console.error("AI error", provider, response.status, errorText.slice(0, 500));
       if (response.status === 429) {
         return jsonResponse(429, { ok: false, error: "AI சேவை கோரிக்கை வரம்பை எட்டியுள்ளது. சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்." });
       }
@@ -91,13 +122,21 @@ async function handleExtract(event) {
       return jsonResponse(status, { ok: false, error: "மனுவைப் படிக்கும் AI சேவையில் சிக்கல். சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்." });
     }
     const result = await response.json();
-    const text = Array.isArray(result.content)
-      ? result.content
-          .filter((part) => part && part.type === "text" && typeof part.text === "string")
-          .map((part) => part.text)
-          .join("")
-          .trim()
-      : "";
+    const text = provider === "gemini"
+      ? Array.isArray(result.candidates) && result.candidates[0] && Array.isArray(result.candidates[0].content?.parts)
+        ? result.candidates[0].content.parts
+            .filter((part) => typeof part.text === "string")
+            .map((part) => part.text)
+            .join("")
+            .trim()
+        : ""
+      : Array.isArray(result.content)
+        ? result.content
+            .filter((part) => part && part.type === "text" && typeof part.text === "string")
+            .map((part) => part.text)
+            .join("")
+            .trim()
+        : "";
     const jsonText = text.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
     const parsed = JSON.parse(jsonText);
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("Invalid extraction result");
