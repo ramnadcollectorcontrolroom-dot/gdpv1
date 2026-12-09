@@ -20,7 +20,7 @@ function isAuthorized(event) {
   return crypto.timingSafeEqual(Buffer.from(providedPin), Buffer.from(expectedPin));
 }
 
-exports.handler = async (event) => {
+async function handleExtract(event) {
   if (event.httpMethod !== "POST") return jsonResponse(405, { ok: false, error: "POST கோரிக்கை மட்டும் அனுமதிக்கப்படுகிறது." });
   if (!isAuthorized(event)) return jsonResponse(401, { ok: false, error: "அங்கீகரிக்கப்பட்ட ஊழியர் PIN தேவை." });
 
@@ -37,61 +37,45 @@ exports.handler = async (event) => {
   if (payload.data.length > 5_000_000) {
     return jsonResponse(413, { ok: false, error: "படம் மிகப் பெரியதாக உள்ளது. தெளிவான சிறிய படத்தைத் தேர்வு செய்யவும்." });
   }
-  if (!process.env.GEMINI_API_KEY) {
+  if (!process.env.ANTHROPIC_API_KEY) {
     return jsonResponse(500, { ok: false, error: "AI சேவை அமைக்கப்படவில்லை. நிர்வாகியைத் தொடர்புகொள்ளவும்." });
   }
-  if (!process.env.GEMINI_MODEL) {
-    return jsonResponse(500, { ok: false, error: "AI மாதிரி அமைக்கப்படவில்லை. நிர்வாகியைத் தொடர்புகொள்ளவும்." });
-  }
-  const prompt = `இந்த மனு படத்தைப் படித்து கீழே உள்ள JSON வடிவில் மட்டும் பதிலளிக்கவும். விளக்கம், markdown அல்லது code fence வேண்டாம்.
-{
-    "பெயர்": "மனுதாரரின் பெயர்",
-    "தொலைபேசி_எண்": "தொலைபேசி எண்; காணப்படாவிட்டால் வெற்று சரம்",
-    "முகவரி": "முகவரி",
-    "கோரிக்கை_சுருக்கம்": "கோரிக்கையின் சுருக்கம்",
-    "துறை": "கீழே உள்ள அனுமதிக்கப்பட்ட துறைகளில் ஒன்று"
-}
-  தமிழ் அச்சு மற்றும் கையெழுத்தை இயன்றவரை துல்லியமாகப் படிக்கவும். படிக்க முடியாத விவரங்களை ஊகிக்காமல் வெற்று சரமாக விடவும். தொலைபேசி_எண் புலத்தில் இலக்கங்களை மட்டும் இடவும். துறை புலத்திற்கு இந்தப் பட்டியலில் ஒன்றை மட்டும் பயன்படுத்தவும்: ${DEPARTMENTS.join(", ")}. உறுதியாகத் தீர்மானிக்க முடியாவிட்டால் "மற்றவை" எனத் தரவும்.`;
+  const prompt = `தமிழ் கையெழுத்து மனுவைப் படித்து, இந்த keys கொண்ட JSON மட்டும் திருப்பவும்: {"பெயர்":"","தொலைபேசி_எண்":"","முகவரி":"","கோரிக்கை_சுருக்கம்":"","துறை":""}. படிக்க முடியாத விவரங்கள் வெறுமையாக இருக்கட்டும்; தொலைபேசி இலக்கங்கள் மட்டும். துறை இவற்றில் ஒன்றாக மட்டும் இருக்க வேண்டும்: ${DEPARTMENTS.join(", ")}. தெரியாவிட்டால் "மற்றவை". விளக்கம் வேண்டாம்.`;
 
   try {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 30_000);
     let response;
     try {
-      const model = encodeURIComponent(process.env.GEMINI_MODEL);
-      response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(process.env.GEMINI_API_KEY)}`,
-        {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        contents: [{
+      const model = process.env.CLAUDE_MODEL || "claude-haiku-5-5";
+      const requestBody = JSON.stringify({
+        model,
+        max_tokens: 400,
+        temperature: 0,
+        messages: [{
           role: "user",
-          parts: [
-            { inline_data: { mime_type: payload.mimeType, data: payload.data } },
-            { text: prompt }
+          content: [
+            { type: "image", source: { type: "base64", media_type: payload.mimeType, data: payload.data } },
+            { type: "text", text: prompt }
           ]
-        }],
-        generationConfig: {
-          responseMimeType: "application/json",
-          responseSchema: {
-            type: "object",
-            properties: {
-              "பெயர்": { type: "string" },
-              "தொலைபேசி_எண்": { type: "string" },
-              "முகவரி": { type: "string" },
-              "கோரிக்கை_சுருக்கம்": { type: "string" },
-              "துறை": { type: "string", enum: DEPARTMENTS }
-            },
-            required: ["பெயர்", "தொலைபேசி_எண்", "முகவரி", "கோரிக்கை_சுருக்கம்", "துறை"]
-          }
-        }
-      }),
-      signal: controller.signal
-        }
-      );
+        }]
+      });
+      let retries = 0;
+      while (true) {
+        response = await fetch("https://api.anthropic.com/v1/messages", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-api-key": process.env.ANTHROPIC_API_KEY,
+            "anthropic-version": "2023-06-01"
+          },
+          body: requestBody,
+          signal: controller.signal
+        });
+        if (![429, 529].includes(response.status) || retries >= 2) break;
+        await new Promise((resolve) => setTimeout(resolve, (retries + 1) * 1000));
+        retries += 1;
+      }
     } finally {
       clearTimeout(timeout);
     }
@@ -107,9 +91,9 @@ exports.handler = async (event) => {
       return jsonResponse(status, { ok: false, error: "மனுவைப் படிக்கும் AI சேவையில் சிக்கல். சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்." });
     }
     const result = await response.json();
-    const text = Array.isArray(result.candidates) && result.candidates[0] && Array.isArray(result.candidates[0].content?.parts)
-      ? result.candidates[0].content.parts
-          .filter((part) => typeof part.text === "string")
+    const text = Array.isArray(result.content)
+      ? result.content
+          .filter((part) => part && part.type === "text" && typeof part.text === "string")
           .map((part) => part.text)
           .join("")
           .trim()
@@ -130,5 +114,14 @@ exports.handler = async (event) => {
       return jsonResponse(504, { ok: false, error: "மனுவைப் படிக்க அதிக நேரம் ஆனது. சிறிய படத்துடன் மீண்டும் முயற்சிக்கவும்." });
     }
     return jsonResponse(502, { ok: false, error: "மனுவைப் படிக்க முடியவில்லை. படத்தை மீண்டும் எடுத்து முயற்சிக்கவும்." });
+  }
+}
+
+exports.handler = async (event) => {
+  const startedAt = Date.now();
+  try {
+    return await handleExtract(event);
+  } finally {
+    console.log(`extract function duration: ${Date.now() - startedAt}ms`);
   }
 };
