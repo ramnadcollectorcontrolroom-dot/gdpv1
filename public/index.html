@@ -48,7 +48,7 @@
     .topbar h1 { margin: 0; font-size: 1.15rem; line-height: 1.5; }
     .topbar p { margin: 3px 0 0; color: #d7e8f1; font-size: .88rem; }
     .topbar button { min-height: 40px; padding: 8px 12px; color: #123c56; background: #fff; }
-    .staff-name { font-size: .85rem; color: #d7e8f1; align-self: center; }
+    .staff-name { font-size: .85rem; color: #d7e8f1; align-self: center; text-align: right; }
     main { width: min(100% - 28px, 720px); margin: 22px auto 48px; }
     .card { background: #fff; border-radius: 16px; padding: 20px; margin-bottom: 16px; box-shadow: 0 3px 14px #17364b0d; }
     .card h2 { margin: 0 0 16px; font-size: 1.12rem; }
@@ -72,7 +72,6 @@
     input:focus, textarea:focus, select:focus, button:focus-visible { outline: 3px solid #81c9e2; outline-offset: 2px; }
     .hint { margin: 7px 0 0; color: #546775; font-size: .88rem; }
     .error { color: #9c2924; background: #fff0ef; border: 1px solid #f1c8c5; padding: 12px; border-radius: 9px; }
-    .success { color: #205b37; background: #edf8ef; border: 1px solid #c5e5cc; padding: 12px; border-radius: 9px; }
     .notice { padding: 11px 14px; border-radius: 9px; margin-bottom: 14px; background: #fff4d7; color: #684e12; }
     .counter { display: inline-flex; gap: 8px; align-items: center; border-radius: 999px; background: #e7f1f5; padding: 8px 13px; font-weight: 700; }
     .camera-icon { font-size: 1.25rem; margin-right: 7px; }
@@ -90,6 +89,16 @@
       vertical-align: middle;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid #e3ebf0; vertical-align: top; }
+    th { color: #455b68; font-weight: 600; }
+    .table-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .table-actions button { min-height: 34px; padding: 6px 10px; font-size: .85rem; }
+    .temp-box { background: #fff8e6; border: 1px solid #efd58c; padding: 12px; border-radius: 9px; margin-bottom: 14px; }
+    .temp-box code { font-size: 1.1rem; letter-spacing: .04em; user-select: all; }
+    .activity-list { max-height: 320px; overflow-y: auto; font-size: .85rem; }
+    .activity-list div { padding: 6px 0; border-bottom: 1px solid #e3ebf0; }
     .receipt-screen { max-width: 860px; margin: 22px auto; padding: 0 14px 28px; }
     .receipt-actions { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
     .receipt-paper { background: #fff; padding: 14mm; box-shadow: 0 2px 12px #17364b22; }
@@ -128,8 +137,7 @@
       .copy { font-size: 10pt; line-height: 1.4; min-height: 0; break-inside: avoid; }
       .copy .receipt-title { font-size: 13pt; padding: 3mm; }
       .copy .signature { padding-top: 9mm; }
-      .copy.size-s, .copy.size-xs { min-height: 0; break-inside: auto; }
-      .copy + .copy { break-before: auto; }
+      .copy.size-s, .copy.size-xs { break-inside: auto; }
     }
   </style>
 </head>
@@ -139,25 +147,50 @@
       <h1>மக்கள் குறை தீர்க்கும் பிரிவு</h1>
       <p>இராமநாதபுரம் மாவட்ட ஆட்சியர் அலுவலகம்</p>
     </div>
-    <span id="staff-name" class="staff-name"></span>
-    <button id="logout-button" class="hidden" type="button">வெளியேறு</button>
+    <div>
+      <span id="staff-name" class="staff-name"></span>
+      <button id="logout-button" class="hidden" type="button">வெளியேறு</button>
+    </div>
   </header>
 
   <main id="login-screen">
     <section class="card">
       <h2>ஊழியர் உள்நுழைவு</h2>
-      <p class="hint">உங்கள் பெயர் மற்றும் நான்கு இலக்க PIN-ஐ உள்ளிடவும்.</p>
+      <p class="hint">உங்கள் பயனர் பெயரும் கடவுச்சொல்லும் உள்ளிடவும்.</p>
       <form id="login-form" novalidate>
         <div class="field">
-          <label for="username">ஊழியர் பெயர்</label>
-          <input id="username" name="username" maxlength="40" autocomplete="username" autocapitalize="words">
+          <label for="username">பயனர் பெயர்</label>
+          <input id="username" name="username" maxlength="64" autocomplete="username" autocapitalize="none" spellcheck="false" required>
         </div>
         <div class="field">
-          <label for="pin">4 இலக்க PIN</label>
-          <input id="pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="current-password" required>
+          <label for="password">கடவுச்சொல்</label>
+          <input id="password" name="password" type="password" maxlength="128" autocomplete="current-password" required>
         </div>
         <button id="login-button" class="primary" type="submit">உள்நுழை</button>
         <p id="login-message" role="alert" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <main id="password-screen" class="hidden">
+    <section class="card">
+      <h2>கடவுச்சொல்லை மாற்றவும்</h2>
+      <p class="hint">உங்கள் கடவுச்சொல் தற்காலிகமானது அல்லது மீட்டமைக்கப்பட்டது. தொடர்வதற்கு புதிய கடவுச்சொல்லை அமைக்கவும்.</p>
+      <form id="password-form" novalidate>
+        <div class="field">
+          <label for="current-password">தற்போதைய கடவுச்சொல்</label>
+          <input id="current-password" type="password" maxlength="128" autocomplete="current-password" required>
+        </div>
+        <div class="field">
+          <label for="new-password">புதிய கடவுச்சொல் (குறைந்தது 8 எழுத்துகள்)</label>
+          <input id="new-password" type="password" maxlength="128" autocomplete="new-password" required>
+        </div>
+        <div class="field">
+          <label for="confirm-password">புதிய கடவுச்சொல்லை மீண்டும் உள்ளிடவும்</label>
+          <input id="confirm-password" type="password" maxlength="128" autocomplete="new-password" required>
+        </div>
+        <button id="password-button" class="primary" type="submit">கடவுச்சொல்லை மாற்று</button>
+        <p id="password-message" role="alert" aria-live="polite"></p>
       </form>
     </section>
   </main>
@@ -181,7 +214,7 @@
       </div>
     </section>
 
-    <section class="card">
+    <section id="scan-card" class="card">
       <h2>புதிய மனு பதிவு</h2>
       <p class="hint">மனுவைப் படம் எடுத்து விவரங்களைத் தானாகப் பெறவும். பெறப்பட்ட விவரங்களைச் சரிபார்த்து திருத்தலாம்.</p>
       <input id="image-input" class="hidden" type="file" accept="image/*" capture="environment">
@@ -194,7 +227,7 @@
 
     <section class="card">
       <h2>மனு தேடல்</h2>
-      <p class="hint">மனு எண் (உதா. GDP-261226-001) அல்லது தொலைபேசி எண்ணால் தேடி ரசீதை மீண்டும் அச்சிடலாம்.</p>
+      <p class="hint">மனு எண் (உதா. GDP-261226-001) அல்லது தொலைபேசி எண்ணால் தேடலாம்.</p>
       <div class="row">
         <input id="find-input" type="text" maxlength="40" placeholder="மனு எண் அல்லது தொலைபேசி" autocomplete="off">
         <button id="find-button" class="secondary" type="button">தேடு</button>
@@ -257,6 +290,67 @@
         <button id="submit-button" class="primary" type="submit">மனுவைப் பதிவு செய்து ரசீது உருவாக்கு</button>
       </form>
     </section>
+
+    <section id="staff-card" class="card hidden">
+      <h2>பணியாளர் மேலாண்மை</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>பெயர்</th><th>பயனர் பெயர்</th><th>துறை</th><th>பங்கு</th><th>நிலை</th><th>கடைசி உள்நுழைவு</th><th></th></tr>
+          </thead>
+          <tbody id="staff-table"></tbody>
+        </table>
+      </div>
+      <p id="staff-error" class="error hidden" role="alert"></p>
+      <div id="staff-temp" class="temp-box hidden" role="status"></div>
+      <div class="row" style="margin-top:14px">
+        <button id="staff-new" class="secondary" type="button">புதிய பணியாளர்</button>
+        <button id="activity-button" class="secondary" type="button">உள்நுழைவு செயல்பாடு</button>
+      </div>
+
+      <form id="staff-form" class="field hidden" novalidate style="margin-top:16px;border-top:1px solid #e3ebf0;padding-top:16px">
+        <h3 id="staff-form-title" style="margin:0 0 12px;font-size:1rem">புதிய பணியாளர்</h3>
+        <input id="staff-id" type="hidden">
+        <div class="field">
+          <label for="staff-fullname">பெயர்</label>
+          <input id="staff-fullname" maxlength="80" required>
+        </div>
+        <div class="field">
+          <label for="staff-username">பயனர் பெயர் (a–z, 0–9, . _ -; 3–32)</label>
+          <input id="staff-username" maxlength="32" autocapitalize="none" spellcheck="false" required>
+        </div>
+        <div class="field" id="staff-password-field">
+          <label for="staff-password">கடவுச்சொல் (விருப்பம்; காலியாக விட்டால் தற்காலிகக் கடவுச்சொல் உருவாகும்)</label>
+          <input id="staff-password" type="password" maxlength="128" autocomplete="new-password">
+        </div>
+        <div class="field">
+          <label for="staff-department">துறை</label>
+          <select id="staff-department"></select>
+        </div>
+        <div class="field">
+          <label for="staff-role">பங்கு</label>
+          <select id="staff-role"></select>
+        </div>
+        <div class="field">
+          <label for="staff-status">நிலை</label>
+          <select id="staff-status">
+            <option value="Active">செயலில்</option>
+            <option value="Inactive">முடக்கப்பட்டது</option>
+          </select>
+          <p class="hint">முடக்கினால் அந்தக் கணக்கின் அனைத்து அமர்வுகளும் உடனே முடிவடையும்.</p>
+        </div>
+        <div class="row">
+          <button id="staff-save" class="primary" type="submit">சேமி</button>
+          <button id="staff-cancel" class="danger" type="button">ரத்து செய்</button>
+        </div>
+        <p id="staff-form-message" role="alert" aria-live="polite"></p>
+      </form>
+
+      <div id="activity-panel" class="field hidden" style="margin-top:16px;border-top:1px solid #e3ebf0;padding-top:16px">
+        <h3 style="margin:0 0 10px;font-size:1rem">உள்நுழைவு செயல்பாடு (சமீபத்தியது)</h3>
+        <div id="activity-list" class="activity-list"></div>
+      </div>
+    </section>
   </main>
 
   <main id="receipt-screen" class="receipt-screen hidden">
@@ -274,24 +368,48 @@
         "சுகாதாரத் துறை", "கல்வித் துறை", "சமூக நலத் துறை", "வேளாண்மைத் துறை",
         "மின்சார வாரியம்", "குடிநீர் வடிகால் வாரியம்", "கூட்டுறவுத் துறை", "மற்றவை"
       ];
-      const SESSION_KEY = "staffSession";
+      // Mirrors ROLE_PERMISSIONS in Code.gs. The server enforces it; this only decides what is shown.
+      const ROLE_PERMISSIONS = {
+        "Super Admin": ["petition.search", "petition.add", "petition.ocr", "petition.print", "staff.manage", "staff.activity", "staff.superadmin"],
+        "Admin": ["petition.search", "petition.add", "petition.ocr", "petition.print", "staff.manage", "staff.activity"],
+        "Department Officer": ["petition.search", "petition.print"],
+        "Petition Operator": ["petition.search", "petition.add", "petition.ocr", "petition.print"],
+        "Read Only User": ["petition.search"]
+      };
+      const ROLES = Object.keys(ROLE_PERMISSIONS);
       const $ = (id) => document.getElementById(id);
-      const state = { session: null, requestId: null, receipt: null, previewUrl: null, locations: null };
+      const state = { user: null, requestId: null, receipt: null, previewUrl: null, locations: null, staff: [] };
       const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-      // Older versions kept the PIN in sessionStorage; remove it.
+      // Older versions kept a PIN or a token in sessionStorage; remove them.
       sessionStorage.removeItem("staffPin");
+      sessionStorage.removeItem("staffSession");
 
-      const departmentSelect = $("department");
-      departments.forEach((department) => {
-        const option = document.createElement("option");
-        option.value = department;
-        option.textContent = department;
-        departmentSelect.append(option);
-      });
+      function can(permission) {
+        return Boolean(state.user && (ROLE_PERMISSIONS[state.user.role] || []).includes(permission));
+      }
+
+      function populate(select, items, placeholder) {
+        select.replaceChildren();
+        if (placeholder !== null) {
+          const first = document.createElement("option");
+          first.value = "";
+          first.textContent = placeholder;
+          select.append(first);
+        }
+        items.forEach((item) => {
+          const option = document.createElement("option");
+          option.value = item.value !== undefined ? item.value : item;
+          option.textContent = item.label !== undefined ? item.label : item;
+          select.append(option);
+        });
+      }
+
+      populate($("department"), departments, null);
+      populate($("staff-department"), [{ value: "", label: "— இல்லை —" }].concat(departments), null);
 
       function displayDate(dateString) {
-        const parts = dateString.split("-");
+        const parts = String(dateString).split("-");
         return parts.length === 3 ? `${parts[2]}-${parts[1]}-${parts[0]}` : dateString;
       }
 
@@ -310,119 +428,173 @@
         element.classList.add("hidden");
       }
 
+      function apiError(message, status, code) {
+        return Object.assign(new Error(message), { status, code });
+      }
+
+      // Single entry point for every server call. The session cookie is sent automatically.
+      async function api(path, options = {}) {
+        if (!navigator.onLine) throw apiError("இணைய இணைப்பு இல்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.", 0, "offline");
+        const init = { method: options.method || "POST", credentials: "same-origin", headers: {} };
+        if (options.body !== undefined) {
+          init.headers["Content-Type"] = "application/json";
+          init.body = JSON.stringify(options.body);
+        }
+        let response;
+        try {
+          response = await fetch(path, init);
+        } catch {
+          throw apiError("இணைய சேவையை அணுக முடியவில்லை. மீண்டும் முயற்சிக்கவும்.", 0, "network");
+        }
+        let data = {};
+        try {
+          data = await response.json();
+        } catch {
+          data = {};
+        }
+        if (response.status === 401 && state.user && !options.keepSession) {
+          sessionEnded();
+        }
+        if (response.status === 403 && data.code === "mustChange" && state.user) {
+          state.user.mustChange = true;
+          showPasswordChange();
+        }
+        if (!response.ok || data.ok === false) {
+          throw apiError(data.error || "செயல்பாட்டை முடிக்க முடியவில்லை.", response.status, data.code);
+        }
+        return data;
+      }
+
+      function showOnly(screen) {
+        ["login-screen", "password-screen", "app-screen", "receipt-screen"].forEach((id) => {
+          $(id).classList.toggle("hidden", id !== screen);
+        });
+      }
+
       function showLogin(message) {
-        $("app-screen").classList.add("hidden");
-        $("receipt-screen").classList.add("hidden");
+        state.user = null;
+        clearPetitionUi();
         $("logout-button").classList.add("hidden");
         $("staff-name").textContent = "";
-        $("login-screen").classList.remove("hidden");
+        showOnly("login-screen");
         const messageElement = $("login-message");
         messageElement.className = message ? "error" : "";
         messageElement.textContent = message || "";
       }
 
-      function showApp() {
-        $("login-screen").classList.add("hidden");
-        $("receipt-screen").classList.add("hidden");
-        $("app-screen").classList.remove("hidden");
-        $("logout-button").classList.remove("hidden");
-        $("staff-name").textContent = state.session ? state.session.user : "";
-        loadLocations();
-        loadTodayCount();
-      }
-
       // The session expired or was revoked. The petition on screen is kept so nothing typed is lost.
       function sessionEnded() {
-        state.session = null;
-        sessionStorage.removeItem(SESSION_KEY);
-        showLogin("அமர்வு முடிந்தது. மீண்டும் உள்நுழையவும்; உள்ளிட்ட விவரங்கள் அப்படியே இருக்கும்.");
+        state.user = null;
+        $("logout-button").classList.add("hidden");
+        $("staff-name").textContent = "";
+        showOnly("login-screen");
+        const messageElement = $("login-message");
+        messageElement.className = "error";
+        messageElement.textContent = "அமர்வு முடிந்தது. மீண்டும் உள்நுழையவும்; உள்ளிட்ட விவரங்கள் அப்படியே இருக்கும்.";
       }
 
-      function logout() {
-        state.session = null;
-        sessionStorage.removeItem(SESSION_KEY);
-        if (state.previewUrl) URL.revokeObjectURL(state.previewUrl);
-        state.previewUrl = null;
-        clearPetitionUi();
-        $("username").value = "";
-        $("pin").value = "";
-        showLogin("");
+      function showPasswordChange() {
+        $("logout-button").classList.remove("hidden");
+        $("staff-name").textContent = state.user ? state.user.name : "";
+        showOnly("password-screen");
       }
 
-      async function parseResponse(response) {
-        let data;
-        try {
-          data = await response.json();
-        } catch {
-          throw new Error("சேவையகத்திலிருந்து சரியான பதில் கிடைக்கவில்லை.");
-        }
-        if (!response.ok || data.ok === false) {
-          throw new Error(data.error || "செயல்பாட்டை முடிக்க முடியவில்லை.");
-        }
-        return data;
+      function showApp() {
+        $("logout-button").classList.remove("hidden");
+        $("staff-name").textContent = `${state.user.name} · ${state.user.role}`;
+        showOnly("app-screen");
+        applyRoleUi();
+        loadLocations();
+        loadTodayCount();
+        if (can("staff.manage")) loadStaff();
       }
 
-      async function postJson(url, payload, retryable, useSession = true) {
-        if (!navigator.onLine) throw new Error("இணைய இணைப்பு இல்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.");
-        let lastError;
-        const attempts = retryable ? 3 : 1;
-        for (let attempt = 0; attempt < attempts; attempt += 1) {
-          try {
-            const headers = { "Content-Type": "application/json" };
-            if (useSession && state.session) headers["x-staff-session"] = state.session.token;
-            const response = await fetch(url, {
-              method: "POST",
-              headers,
-              body: JSON.stringify(payload)
-            });
-            if (useSession && response.status === 401) {
-              sessionEnded();
-              throw new Error("அமர்வு முடிந்தது. மீண்டும் உள்நுழையவும்.");
-            }
-            if (retryable && response.status >= 500 && attempt + 1 < attempts) {
-              await sleep(600 * (attempt + 1));
-              continue;
-            }
-            return await parseResponse(response);
-          } catch (error) {
-            lastError = error;
-            if (!(error instanceof TypeError)) {
-              throw error;
-            }
-            if (attempt + 1 < attempts) await sleep(600 * (attempt + 1));
-          }
-        }
-        throw new Error(lastError && lastError.message ? `${lastError.message} மீண்டும் முயற்சிக்கவும்.` : "இணைய சேவையை அணுக முடியவில்லை. மீண்டும் முயற்சிக்கவும்.");
+      function applyRoleUi() {
+        const addAllowed = can("petition.add");
+        $("camera-button").classList.toggle("hidden", !(addAllowed && can("petition.ocr")));
+        $("manual-button").classList.toggle("hidden", !addAllowed);
+        $("scan-card").classList.toggle("hidden", !addAllowed);
+        $("staff-card").classList.toggle("hidden", !can("staff.manage"));
+        $("activity-button").classList.toggle("hidden", !can("staff.activity"));
+        roleOptions();
       }
 
-      $("login-form").addEventListener("submit", async (event) => {
+      async function login(event) {
         event.preventDefault();
         const username = $("username").value.trim();
-        const pin = $("pin").value.trim();
+        const password = $("password").value;
         const message = $("login-message");
         message.textContent = "";
-        if (!/^\d{4}$/.test(pin)) {
+        if (!username || !password) {
           message.className = "error";
-          message.textContent = "சரியான 4 இலக்க PIN-ஐ உள்ளிடவும்.";
+          message.textContent = "பயனர் பெயரையும் கடவுச்சொல்லையும் உள்ளிடவும்.";
           return;
         }
         setBusy($("login-button"), true, "சரிபார்க்கிறது...");
         try {
-          const result = await postJson("/.netlify/functions/auth", { username, pin }, false, false);
-          state.session = { token: result.token, user: result.user };
-          sessionStorage.setItem(SESSION_KEY, JSON.stringify(state.session));
-          $("pin").value = "";
+          const result = await api("/.netlify/functions/auth", { body: { username, password }, keepSession: true });
+          state.user = result.user;
+          $("password").value = "";
           message.textContent = "";
-          showApp();
+          if (state.user.mustChange) showPasswordChange();
+          else showApp();
         } catch (error) {
           message.className = "error";
           message.textContent = error.message || "உள்நுழைய முடியவில்லை.";
         } finally {
           setBusy($("login-button"), false, "உள்நுழை");
         }
+      }
+
+      $("login-form").addEventListener("submit", login);
+
+      $("password-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const message = $("password-message");
+        message.textContent = "";
+        const current = $("current-password").value;
+        const next = $("new-password").value;
+        if ($("confirm-password").value !== next) {
+          message.className = "error";
+          message.textContent = "இரண்டு புதிய கடவுச்சொற்களும் ஒன்றாக இல்லை.";
+          return;
+        }
+        setBusy($("password-button"), true, "மாற்றுகிறது...");
+        try {
+          await api("/.netlify/functions/change-password", { body: { currentPassword: current, newPassword: next } });
+          state.user.mustChange = false;
+          ["current-password", "new-password", "confirm-password"].forEach((id) => { $(id).value = ""; });
+          showApp();
+        } catch (error) {
+          message.className = "error";
+          message.textContent = error.message || "கடவுச்சொல்லை மாற்ற முடியவில்லை.";
+        } finally {
+          setBusy($("password-button"), false, "கடவுச்சொல்லை மாற்று");
+        }
       });
 
-      $("logout-button").addEventListener("click", logout);
+      $("logout-button").addEventListener("click", async () => {
+        try {
+          await api("/.netlify/functions/logout", { keepSession: true });
+        } catch {
+          // The cookie is cleared by the server even on failure; the screen still returns to login.
+        }
+        $("username").value = "";
+        $("password").value = "";
+        showLogin("");
+      });
+
+      async function restoreSession() {
+        try {
+          const result = await api("/.netlify/functions/auth", { method: "GET", keepSession: true });
+          state.user = result.user;
+          if (state.user.mustChange) showPasswordChange();
+          else showApp();
+        } catch {
+          showLogin("");
+        }
+      }
+
       $("settings-toggle").addEventListener("click", () => $("settings-panel").classList.toggle("hidden"));
       $("count-retry").addEventListener("click", loadTodayCount);
       $("due-days").value = localStorage.getItem("dueDays") || "30";
@@ -436,7 +608,7 @@
         $("today-count").textContent = "…";
         $("today-count-error").textContent = "";
         try {
-          const result = await postJson("/.netlify/functions/sheet", { action: "count" }, true);
+          const result = await api("/.netlify/functions/sheet", { body: { action: "count" } });
           $("today-count").textContent = String(result.count);
         } catch (error) {
           $("today-count").textContent = "—";
@@ -446,17 +618,7 @@
 
       // ---- Location dropdowns (block -> panchayat, taluk -> firka -> revenue village) ----
       function fillSelect(select, values, placeholder) {
-        select.replaceChildren();
-        const first = document.createElement("option");
-        first.value = "";
-        first.textContent = placeholder;
-        select.append(first);
-        values.forEach((value) => {
-          const option = document.createElement("option");
-          option.value = value;
-          option.textContent = value;
-          select.append(option);
-        });
+        populate(select, values, placeholder);
         select.value = "";
       }
 
@@ -570,8 +732,7 @@
       function showFindRecord(record) {
         state.receipt = record;
         renderReceipt(record);
-        $("app-screen").classList.add("hidden");
-        $("receipt-screen").classList.remove("hidden");
+        showOnly("receipt-screen");
         window.scrollTo(0, 0);
       }
 
@@ -586,7 +747,7 @@
         }
         setBusy($("find-button"), true, "தேடுகிறது...");
         try {
-          const result = await postJson("/.netlify/functions/sheet", { action: "find", query }, true);
+          const result = await api("/.netlify/functions/sheet", { body: { action: "find", query } });
           if (!result.results.length) {
             const empty = document.createElement("p");
             empty.className = "hint";
@@ -602,12 +763,15 @@
             const meta = document.createElement("p");
             meta.className = "hint";
             meta.textContent = `${displayDate(record.date)} · ${record.department} · பதில் கெடு: ${displayDate(record.dueDate)}`;
-            const button = document.createElement("button");
-            button.type = "button";
-            button.className = "secondary";
-            button.textContent = "ரசீதை மீண்டும் அச்சிடு";
-            button.addEventListener("click", () => showFindRecord(record));
-            item.append(title, meta, button);
+            item.append(title, meta);
+            if (can("petition.print")) {
+              const button = document.createElement("button");
+              button.type = "button";
+              button.className = "secondary";
+              button.textContent = "ரசீதை மீண்டும் அச்சிடு";
+              button.addEventListener("click", () => showFindRecord(record));
+              item.append(button);
+            }
             list.append(item);
           });
         } catch (error) {
@@ -687,10 +851,7 @@
           $("image-preview").src = image.preview;
           $("image-preview").classList.remove("hidden");
           // Not retried here: the server already retries, and each call costs an AI request.
-          const result = await postJson("/.netlify/functions/extract", {
-            data: image.data,
-            mimeType: image.mimeType
-          }, false);
+          const result = await api("/.netlify/functions/extract", { body: { data: image.data, mimeType: image.mimeType } });
           const details = result.details;
           $("name").value = details.name || "";
           $("phone").value = details.phone || "";
@@ -751,17 +912,23 @@
         }
         setBusy($("submit-button"), true, "பதிவு செய்கிறது...");
         try {
-          const result = await postJson("/.netlify/functions/sheet", payload, true);
-          state.receipt = {
-            ...payload,
-            token: result.token,
-            date: result.date,
-            dueDate: result.dueDate
-          };
+          // Retried only when the request never reached the server or Google Sheets was unavailable.
+          // The same requestId makes a repeat safe: the server returns the existing petition.
+          let result;
+          for (let attempt = 1; ; attempt += 1) {
+            try {
+              result = await api("/.netlify/functions/sheet", { body: payload });
+              break;
+            } catch (error) {
+              const retryable = error.code === "network" || error.status === 503;
+              if (!retryable || attempt >= 3) throw error;
+              await sleep(800 * attempt);
+            }
+          }
+          state.receipt = { ...payload, token: result.token, date: result.date, dueDate: result.dueDate };
           state.requestId = null;
           renderReceipt(state.receipt);
-          $("app-screen").classList.add("hidden");
-          $("receipt-screen").classList.remove("hidden");
+          showOnly("receipt-screen");
           loadTodayCount();
           window.scrollTo(0, 0);
         } catch (error) {
@@ -771,6 +938,156 @@
         }
       });
 
+      // ---- Staff management (admins only; the server checks every call) ----
+      function roleOptions() {
+        const allowed = ROLES.filter((role) => role !== "Super Admin" || can("staff.superadmin"));
+        populate($("staff-role"), allowed, null);
+      }
+
+      function cell(text) {
+        const td = document.createElement("td");
+        td.textContent = text;
+        return td;
+      }
+
+      function renderStaff() {
+        const body = $("staff-table");
+        body.replaceChildren();
+        state.staff.forEach((person) => {
+          const row = document.createElement("tr");
+          const actions = document.createElement("td");
+          const actionsWrap = document.createElement("div");
+          actionsWrap.className = "table-actions";
+          const edit = document.createElement("button");
+          edit.type = "button";
+          edit.className = "secondary";
+          edit.textContent = "திருத்து";
+          edit.addEventListener("click", () => openStaffForm(person));
+          const reset = document.createElement("button");
+          reset.type = "button";
+          reset.className = "danger";
+          reset.textContent = "கடவுச்சொல் மீட்டமை";
+          reset.addEventListener("click", () => resetStaffPassword(person));
+          actionsWrap.append(edit, reset);
+          actions.append(actionsWrap);
+          const status = person.status === "Active" ? "செயலில்" : "முடக்கப்பட்டது";
+          const lastLogin = person.lastLogin ? person.lastLogin.replace("T", " ").slice(0, 16) : "—";
+          const statusText = person.locked ? `${status} (பூட்டு)` : person.mustChange ? `${status} (மாற்ற வேண்டும்)` : status;
+          row.append(cell(person.name), cell(person.username), cell(person.department || "—"), cell(person.role), cell(statusText), cell(lastLogin), actions);
+          body.append(row);
+        });
+      }
+
+      async function loadStaff() {
+        hideError($("staff-error"));
+        try {
+          const result = await api("/.netlify/functions/staff", { body: { action: "list" } });
+          state.staff = result.staff;
+          renderStaff();
+        } catch (error) {
+          showError($("staff-error"), error.message || "பணியாளர் பட்டியலைப் பெற முடியவில்லை.");
+        }
+      }
+
+      function showTemporaryPassword(username, password) {
+        const box = $("staff-temp");
+        box.replaceChildren();
+        const text = document.createElement("p");
+        text.style.margin = "0 0 6px";
+        text.textContent = `${username} — தற்காலிகக் கடவுச்சொல் (ஒருமுறை மட்டும் காட்டப்படும்; பணியாளர் முதல் உள்நுழைவில் மாற்ற வேண்டும்):`;
+        const code = document.createElement("code");
+        code.textContent = password;
+        box.append(text, code);
+        box.classList.remove("hidden");
+      }
+
+      function openStaffForm(person) {
+        hideError($("staff-error"));
+        $("staff-form-message").textContent = "";
+        $("staff-form").classList.remove("hidden");
+        $("staff-id").value = person ? person.staffId : "";
+        $("staff-form-title").textContent = person ? "பணியாளரைத் திருத்து" : "புதிய பணியாளர்";
+        $("staff-fullname").value = person ? person.name : "";
+        $("staff-username").value = person ? person.username : "";
+        $("staff-username").disabled = Boolean(person);
+        $("staff-department").value = person ? person.department : "";
+        $("staff-role").value = person ? person.role : "Petition Operator";
+        $("staff-status").value = person ? person.status : "Active";
+        $("staff-password").value = "";
+        $("staff-password-field").classList.toggle("hidden", Boolean(person));
+        $("staff-form").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function closeStaffForm() {
+        $("staff-form").classList.add("hidden");
+        $("staff-password").value = "";
+      }
+
+      $("staff-new").addEventListener("click", () => openStaffForm(null));
+      $("staff-cancel").addEventListener("click", closeStaffForm);
+
+      $("staff-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const message = $("staff-form-message");
+        message.className = "";
+        message.textContent = "";
+        const editing = $("staff-id").value !== "";
+        const body = {
+          action: editing ? "update" : "create",
+          staffId: $("staff-id").value,
+          name: $("staff-fullname").value.trim(),
+          username: $("staff-username").value.trim(),
+          department: $("staff-department").value,
+          role: $("staff-role").value,
+          status: $("staff-status").value
+        };
+        if (!editing && $("staff-password").value) body.password = $("staff-password").value;
+        setBusy($("staff-save"), true, "சேமிக்கிறது...");
+        try {
+          const result = await api("/.netlify/functions/staff", { body });
+          closeStaffForm();
+          if (result.temporaryPassword) showTemporaryPassword(body.username, result.temporaryPassword);
+          await loadStaff();
+        } catch (error) {
+          message.className = "error";
+          message.textContent = error.message || "சேமிக்க முடியவில்லை.";
+        } finally {
+          setBusy($("staff-save"), false, "சேமி");
+        }
+      });
+
+      async function resetStaffPassword(person) {
+        if (!window.confirm(`${person.name} கடவுச்சொல்லை மீட்டமைக்கவா? அவரது தற்போதைய அமர்வுகள் முடிவடையும்.`)) return;
+        hideError($("staff-error"));
+        try {
+          const result = await api("/.netlify/functions/staff", { body: { action: "reset_password", staffId: person.staffId } });
+          showTemporaryPassword(person.username, result.temporaryPassword);
+          await loadStaff();
+        } catch (error) {
+          showError($("staff-error"), error.message || "கடவுச்சொல்லை மீட்டமைக்க முடியவில்லை.");
+        }
+      }
+
+      $("activity-button").addEventListener("click", async () => {
+        const panel = $("activity-panel");
+        panel.classList.remove("hidden");
+        const list = $("activity-list");
+        list.textContent = "ஏற்றுகிறது...";
+        try {
+          const result = await api("/.netlify/functions/staff", { body: { action: "activity", limit: 100 } });
+          list.replaceChildren();
+          if (!result.events.length) list.textContent = "செயல்பாடு எதுவும் இல்லை.";
+          result.events.forEach((event) => {
+            const line = document.createElement("div");
+            line.textContent = `${String(event.time).replace("T", " ").slice(0, 16)} · ${event.username} · ${event.event}${event.detail ? " · " + event.detail : ""}`;
+            list.append(line);
+          });
+        } catch (error) {
+          list.textContent = error.message || "செயல்பாட்டைப் பெற முடியவில்லை.";
+        }
+      });
+
+      // ---- Receipt ----
       function escapeHtml(value) {
         return String(value).replace(/[&<>"']/g, (character) => ({
           "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -824,14 +1141,13 @@
       $("back-button").addEventListener("click", () => {
         if (state.previewUrl) URL.revokeObjectURL(state.previewUrl);
         state.previewUrl = null;
-        $("receipt-screen").classList.add("hidden");
-        $("app-screen").classList.remove("hidden");
         $("petition-form").reset();
         resetLocationSelects();
         $("form-card").classList.add("hidden");
         $("image-preview").classList.add("hidden");
         $("extract-status").textContent = "";
         hideError($("extract-error"));
+        showOnly("app-screen");
         window.scrollTo(0, 0);
       });
 
@@ -843,15 +1159,7 @@
       updateNetworkNotice();
 
       resetLocationSelects();
-      try {
-        const saved = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
-        if (saved && typeof saved.token === "string" && typeof saved.user === "string") {
-          state.session = saved;
-          showApp();
-        }
-      } catch {
-        sessionStorage.removeItem(SESSION_KEY);
-      }
+      restoreSession();
     })();
   </script>
 </body>

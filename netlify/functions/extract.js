@@ -1,4 +1,5 @@
-const { sessionUser } = require("../lib/session");
+const { readSid } = require("../lib/session");
+const { callSheet, SheetUnavailable } = require("../lib/sheets");
 
 const DEPARTMENTS = [
   "வருவாய்த் துறை", "ஊரக வளர்ச்சித் துறை", "நகராட்சி நிர்வாகம்", "காவல் துறை",
@@ -141,7 +142,20 @@ function extractText(provider, json) {
 
 async function handleExtract(event, deadline) {
   if (event.httpMethod !== "POST") return jsonResponse(405, { ok: false, error: "POST கோரிக்கை மட்டும் அனுமதிக்கப்படுகிறது." });
-  if (!sessionUser(event)) return jsonResponse(401, { ok: false, error: "அமர்வு முடிந்தது அல்லது உள்நுழையவில்லை. மீண்டும் உள்நுழையவும்." });
+  // OCR needs petition.ocr. Apps Script checks the session, its revocation and the role.
+  const sid = readSid(event);
+  if (!sid) return jsonResponse(401, { ok: false, code: "unauthorized", error: "அமர்வு முடிந்தது அல்லது உள்நுழையவில்லை. மீண்டும் உள்நுழையவும்." });
+  let check;
+  try {
+    check = await callSheet({ action: "session_check", sid, permission: "petition.ocr" });
+  } catch (error) {
+    if (error instanceof SheetUnavailable) return jsonResponse(503, { ok: false, error: error.message });
+    throw error;
+  }
+  if (!check.ok) {
+    const status = check.status === 403 ? 403 : 401;
+    return jsonResponse(status, { ok: false, code: check.code || "unauthorized", error: check.error || "அமர்வு முடிந்தது. மீண்டும் உள்நுழையவும்." });
+  }
 
   let payload;
   try {
