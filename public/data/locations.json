@@ -1,0 +1,1126 @@
+{
+ "source": "Ramanathapuram District official lists (block-wise village panchayats; taluk-wise firkas and revenue villages)",
+ "blocks": [
+  {
+   "name": "Mandapam",
+   "panchayats": [
+    "Thangachimadam",
+    "Pamban",
+    "Valantharavai",
+    "Panaikulam",
+    "Pudumadam",
+    "Alagankulam",
+    "Enmanankondan",
+    "Vedalai",
+    "Pattinamkathan",
+    "Kusavankudi",
+    "Perungulam",
+    "Rettaiyurani",
+    "Attrangarai",
+    "Irumeni",
+    "Keelanagachi",
+    "Therbogi",
+    "Karan",
+    "Sathakonvalasai",
+    "Kumbaram",
+    "Manangudi",
+    "Thamaraikulam",
+    "Sembadaiyarkulam",
+    "Pirappanvalasai",
+    "Maraikayarpattinam",
+    "Vellariodai",
+    "Koravalli",
+    "Nochiyurani",
+    "Puduvalasai"
+   ]
+  },
+  {
+   "name": "Ramanathapuram",
+   "panchayats": [
+    "Devipattinam",
+    "Chitharkottai",
+    "Sakkarakkottai",
+    "Surankottai",
+    "Therkutharavai",
+    "Rajasooriyamadai",
+    "Thoruvaloor",
+    "Peravoor",
+    "Athiyuthu",
+    "Vennathoor",
+    "Madavanoor",
+    "Chithoor",
+    "Kavanoor",
+    "Karugudi",
+    "Puthendhal",
+    "Pullangudi",
+    "Achundanvayal",
+    "Kalugoorani",
+    "Naranamangalam",
+    "Madakkottan",
+    "Peruvayal",
+    "Ilamanoor",
+    "Pandamangalam",
+    "Karendhal",
+    "Kalanikudi"
+   ]
+  },
+  {
+   "name": "Rajasingamangalam",
+   "panchayats": [
+    "Thiruppalaikkudi",
+    "Govindamangalam",
+    "Pullamadai",
+    "Kadalur",
+    "Karungudi",
+    "Aananthoor",
+    "Varavani",
+    "Rathaanur",
+    "Sengudi",
+    "Satthanur",
+    "Sanaveli",
+    "Kothidal Kalakkudi",
+    "Thumbadaikkakottai",
+    "A. R. Mangalam",
+    "Chitthoorvadi",
+    "Aayingudi",
+    "Paaranur",
+    "Sevvaipettai",
+    "A. Manakkudi",
+    "Karkatthakudi",
+    "Kavanoor",
+    "Kavanakkottai",
+    "Alagarthevankottai",
+    "Kottakudi",
+    "Sethidal",
+    "Odaikkaal",
+    "Thirutthervalai",
+    "Uranangudi",
+    "Kallikkudi",
+    "Gudaloor",
+    "Pichangurichi",
+    "Sholandur",
+    "Sirunagudi",
+    "Melpanaiyur",
+    "Vadakkalur"
+   ]
+  },
+  {
+   "name": "Thiruppullani",
+   "panchayats": [
+    "Periyapattinam",
+    "Kanjirangudi",
+    "Thillaiyenthal",
+    "Mayakulam",
+    "Regunathapuram",
+    "Vannankundu",
+    "Mallal",
+    "Kalimankundu",
+    "Vellamarichukkatti",
+    "Thiru Uthirakosamangai",
+    "Lanthai",
+    "Kuthakkottai",
+    "Sethukarai",
+    "Thinaikkulam",
+    "Thathanenthal",
+    "Thiruppullani",
+    "Nainamaraikkan",
+    "Muthupettai",
+    "Kalari",
+    "Kulapatham",
+    "Chinnandivalasai",
+    "Ekkakudi",
+    "Nallirukkai",
+    "Utharavai",
+    "Panaiyadiyenthal",
+    "Melamadai",
+    "Panaikkulam",
+    "Alangulam",
+    "Komboothi",
+    "Methalodai",
+    "Velanur",
+    "Pathiratharavai",
+    "Koraikuttam"
+   ]
+  },
+  {
+   "name": "Thiruvadanai",
+   "panchayats": [
+    "Nambuthalai",
+    "Tiruvadanai",
+    "Sundarapandianpattinam",
+    "Oriur",
+    "Pandukudi",
+    "Anjukottai",
+    "Kallur",
+    "Kookudi",
+    "Thelur",
+    "Arasathur",
+    "Periyakeeramangalam",
+    "Kodannor",
+    "Kadambur",
+    "Thalirmarungur",
+    "Mugilthagam",
+    "Andavoorani",
+    "Kaliyanagari",
+    "Vellayapuram",
+    "T. Nagani",
+    "Pullakkadamban",
+    "Arumboor",
+    "Athiyur",
+    "Achangudi",
+    "Kunjangulam",
+    "Sirugambaiyur",
+    "Mangalakkudi",
+    "Palangulam",
+    "Neyvayal",
+    "Kodippangu",
+    "Kulathur",
+    "Mullimunai",
+    "Kattavilagam",
+    "Nilamalgiyamangalam",
+    "Pudupattinam",
+    "Thiruvetriyur",
+    "Vattanam",
+    "Kattivayal",
+    "Karumoli",
+    "Pananjayal",
+    "Paganur",
+    "Karangadu",
+    "Sirumalaikkottai",
+    "Nagarikathan",
+    "Thuthakudi",
+    "Orikottai",
+    "Mavur",
+    "Pathanakudi"
+   ]
+  },
+  {
+   "name": "Bogalur",
+   "panchayats": [
+    "Bogalur",
+    "A.Puthur",
+    "Kamankottai",
+    "Mennanthi Nagachi",
+    "Manjur",
+    "K.Valasai",
+    "Muthuvayal",
+    "Ettivayal",
+    "Muthalur",
+    "Vairavanendal",
+    "T.Karungulam",
+    "Sevvur",
+    "Keelampal",
+    "Semanur",
+    "Deivendranallur",
+    "Pottithatti",
+    "Veeravanur",
+    "Urathur",
+    "Kumukkottai",
+    "Pandikanmai",
+    "Theeyanur",
+    "Manjakkollai",
+    "S.Kodikulam",
+    "Sheiyalur",
+    "Kavithaikudi",
+    "Karuthanenthal"
+   ]
+  },
+  {
+   "name": "Kadaladi",
+   "panchayats": [
+    "Ervadi",
+    "Narippaiyur",
+    "Sikkal",
+    "Valinokkam",
+    "Mariyur",
+    "Kannirajpuram",
+    "Appanur",
+    "S.Tharaikudi",
+    "Sevalpatti",
+    "Pothikulam",
+    "Keelachirupodhu",
+    "Elajembur",
+    "Kadaladi",
+    "Keelakidaram",
+    "Siraikulam",
+    "Kidathirukkai",
+    "Meenagudi",
+    "Avathandai",
+    "Karunkulam",
+    "Pillaiarkulam",
+    "Melaselvanur",
+    "Kadugusandai",
+    "Mookkaiyur",
+    "Keelaselvanur",
+    "Melakidaram",
+    "Periakulam",
+    "Ithampadal",
+    "T.Veppangulam",
+    "A.Punavaasal",
+    "Kotthangulam",
+    "Oppilaan",
+    "P.Keeranthai",
+    "Melachirupodhu",
+    "Orivayal",
+    "Severiyarpattinam",
+    "Kandilan",
+    "Enathi",
+    "Sokkanai",
+    "Thanichiyam",
+    "S. Keeranthai",
+    "Keelasakulam",
+    "Marandai",
+    "Peikulam",
+    "Kaanikoor",
+    "Panivasal",
+    "S. Vagaikulam",
+    "Uchinatham",
+    "Mangalam",
+    "A.Usilankulam",
+    "M.Karisalkulam",
+    "T.Karisalkulam",
+    "Chithirangudi",
+    "Oruvanenthal",
+    "Thirumalugandankottai",
+    "Kondunallanpatti",
+    "Senjadainathapuram",
+    "S.P.Kottai",
+    "Kokkarasankottai",
+    "Pannanthai",
+    "V.Sethurajapuram"
+   ]
+  },
+  {
+   "name": "Kamuthi",
+   "panchayats": [
+    "Mandalamanickam",
+    "Peraiyur",
+    "Mustakkurichi",
+    "Perunali",
+    "Ramasamypatti",
+    "Kovilangulam",
+    "Pakkuvetti",
+    "Narayanapuram",
+    "Achangulam",
+    "Keelamudimannarkottai",
+    "Udaiyanathapuram",
+    "T.Punavasal",
+    "Neeravi",
+    "Ilandaikulam",
+    "O.Karisalkulam",
+    "N.Karisalkulam",
+    "Natham",
+    "Pasumpon",
+    "Pappangulam",
+    "Thimmanathapuram",
+    "Sadayanendal",
+    "K.Nedungulam",
+    "Pulvoikulam",
+    "Valaiyapookulam",
+    "Pappurettiapatti",
+    "Keelaramanathi",
+    "Melaramanathi",
+    "M.Pudukulam",
+    "Vallanthai",
+    "Vangarupuram",
+    "Kathanendal",
+    "Kadamangalam",
+    "K.Veppangulam",
+    "Idivilagi",
+    "A.Tharaikudi",
+    "Anaiyur",
+    "Sengappadai",
+    "Marakkulam",
+    "Erumaikulam",
+    "Muthalnadu",
+    "Pammanendal",
+    "T.Valasubramaniapuram",
+    "Kakkudi",
+    "Komboothi",
+    "Melamudimannarkottai",
+    "Ponthampuli",
+    "Pappanam",
+    "Mavilangai",
+    "Ariamangalam",
+    "Pudukkottai",
+    "Eluvanur",
+    "Idaiyankulam",
+    "Nagaratharkurichi"
+   ]
+  },
+  {
+   "name": "Mudukulathur",
+   "panchayats": [
+    "Theriruveli",
+    "Vilankulathur",
+    "Keelathooval",
+    "Kolunthurai",
+    "Kakkur",
+    "Sellur",
+    "Ponnakkaneri",
+    "Pirabukkalur",
+    "Puliyangudi",
+    "Melakodumalur",
+    "Keelakulam",
+    "Ulaiyur",
+    "Keeranur",
+    "Thiruvarangam",
+    "Valanadu",
+    "Vengalakurichi",
+    "Alangaanoor",
+    "Pooseri",
+    "Nallukurichi",
+    "Makindi",
+    "Arapothu",
+    "Sambakulam",
+    "Sathanur",
+    "Keelakodumalur",
+    "Siruthalai",
+    "Selvanayagapuram",
+    "Athanakurichi",
+    "Pulithikulam",
+    "Athankothankudi",
+    "Posukkudi",
+    "Athikulam",
+    "Manaloor",
+    "Kumarakurichi",
+    "Anaiseri",
+    "Karumal",
+    "Vikkiramapandiapuram",
+    "Melakkanniseri",
+    "Periya Ilai",
+    "Michealpattanam",
+    "Vilakkanenthal",
+    "Semponkudi",
+    "Nallur",
+    "Sirugudi",
+    "Kathakulam",
+    "Keelakanchirankulam",
+    "S.R.N.Palankulam"
+   ]
+  },
+  {
+   "name": "Nainarkoil",
+   "panchayats": [
+    "Potagavayal",
+    "Vallam",
+    "Thaliyadikottai",
+    "Siruvayal",
+    "Akkiramesi",
+    "Ariyankottai",
+    "Karadarnthakudi",
+    "Nainarkovil",
+    "Anjamadaikatchan",
+    "Kiliyur",
+    "Attangudi",
+    "Nagaram",
+    "Radhappuli",
+    "Pandiyur",
+    "Panthappanenthal",
+    "Nagaramangalam",
+    "Kulathur",
+    "P. Kodikulam",
+    "Kottakudi",
+    "Sirakikottai",
+    "Vaniyavallam",
+    "Thethangal",
+    "Gangaikondan",
+    "Arasanur",
+    "Vadhavanery",
+    "Sadurvedamangalam",
+    "A. Panaiyoor",
+    "Pagaiventri",
+    "Vagavayal",
+    "Keelakavnur",
+    "Mummudi Chathan",
+    "Koluvur",
+    "Thavalaikulam",
+    "Kalliyadiyenthal",
+    "Thiyagavanseri",
+    "Manakudi",
+    "Perungalur"
+   ]
+  },
+  {
+   "name": "Paramakudi",
+   "panchayats": [
+    "Melappaarthibanur",
+    "Thelichathanallur",
+    "Kamuthakudi",
+    "Vendhoni",
+    "Melaaykkudi",
+    "Perungarai",
+    "Kalayur",
+    "Venkittankurichchi",
+    "Moosukudi",
+    "Ariyanendal",
+    "Vengaaloor",
+    "Keelapparuththiyur",
+    "Pambur",
+    "Vilaththur",
+    "Kanjiyae Ndhal",
+    "Pudukkkudi",
+    "Kulandhaapuri",
+    "Valimarichan",
+    "Nenmeni",
+    "Es.Andakkudi",
+    "Soodiyur",
+    "Urappuli",
+    "Madanthai",
+    "Thaduthalankottai",
+    "Peerkkankurichchi",
+    "Vaalangudi",
+    "Tholoor",
+    "S. Kavanur",
+    "Urakudi",
+    "Nelmadoor",
+    "K.Karungulam",
+    "Thinaikulam",
+    "Kallikudi",
+    "Melakavanur",
+    "P.Puthur",
+    "Enathikottai",
+    "Podhuvakkudi",
+    "Keelaparthibanur",
+    "Thenpodhuvakkudi"
+   ]
+  }
+ ],
+ "taluks": [
+  {
+   "name": "Paramakudi",
+   "firkas": [
+    {
+     "name": "Parthibanur",
+     "villages": [
+      "Kallikudi",
+      "Melapartibanur",
+      "Sudiyur",
+      "Kottankulam",
+      "Pidariseri",
+      "Kunankulam",
+      "Veppangulam",
+      "Taduttalankottai",
+      "Kila Paruttiyur",
+      "Mosukudi",
+      "Kulandapuri",
+      "Valimarichchan",
+      "Valangudi",
+      "Madandai",
+      "Vengalur",
+      "Perungarai",
+      "Kamudakkudi",
+      "Poduvakkudi"
+     ]
+    },
+    {
+     "name": "Paramakudi",
+     "villages": [
+      "Kattuparamakudi",
+      "Vendhoni",
+      "Urappuli",
+      "Ariyanendal",
+      "Venkittankurichchi",
+      "Melaykudi",
+      "S.Andakkudi",
+      "Vilattur",
+      "Tholur",
+      "S.Kavanur",
+      "Thenpotuvakkudi",
+      "Pambur",
+      "N.Pethanendal",
+      "Emaneswaram"
+     ]
+    },
+    {
+     "name": "Manjur",
+     "villages": [
+      "K.Karungulam",
+      "Kalaiyur",
+      "Manjur",
+      "Pandikkanmoi",
+      "Kumukkottai",
+      "Kil Kottai",
+      "Vallakkulam",
+      "Kamankottai",
+      "Kakkanendal",
+      "Manjakkollai",
+      "Gangaikondan",
+      "Sirakikkottai",
+      "Vallam"
+     ]
+    },
+    {
+     "name": "Nayinarkovil",
+     "villages": [
+      "Akkiramesi",
+      "Vaniyavallam",
+      "Talaiyadikottai",
+      "Radappuli",
+      "Karadandakudi",
+      "Anjamadai",
+      "Tavalaikulam",
+      "Nagaramangalam",
+      "Nagaram",
+      "Vatavaneri",
+      "Vagavayal",
+      "Manakkudi",
+      "Kottakudi"
+     ]
+    },
+    {
+     "name": "Kiliyur",
+     "villages": [
+      "Koluvur",
+      "Pandappanendal",
+      "Periyanendal",
+      "Chittanendal",
+      "Sadurvedamangalam",
+      "Pandiyur",
+      "Mummudisattan",
+      "Kiliyur",
+      "P.Kodikkulam",
+      "Setukal",
+      "Pottagavayal",
+      "Arasanur",
+      "Siruvayal",
+      "Panaiyur",
+      "Perungalur",
+      "Kulattur",
+      "Tettangal",
+      "Thiyagavanseri"
+     ]
+    },
+    {
+     "name": "Bogalur",
+     "villages": [
+      "Mudalur",
+      "Nagachchi",
+      "Mennandi",
+      "Sevvur",
+      "Bogalur",
+      "Viravanur",
+      "Seyyalur",
+      "Ettivayal",
+      "Tiyanur",
+      "Ariyakudi",
+      "A.Puttur",
+      "Semanur",
+      "S.Kodikkulam",
+      "Urattur",
+      "Koraikulam"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Ramanathapuram",
+   "firkas": [
+    {
+     "name": "Devipattanam",
+     "villages": [
+      "Pandamangalam",
+      "Ladanendal",
+      "Andichchiyendal",
+      "Vennattur",
+      "Pattanendal",
+      "Naranamangalam",
+      "Alamanendal",
+      "Devipattanam",
+      "Chittarkottai",
+      "Pullangudi",
+      "Peruvayal",
+      "Karendal",
+      "Kavanur",
+      "Toruvalur",
+      "Kumariyendal"
+     ]
+    },
+    {
+     "name": "Ramanathapuram",
+     "villages": [
+      "Palangulam",
+      "Attiyuthu",
+      "T.Kalugoorani",
+      "Pattanamkattan",
+      "Surankottai",
+      "Rajasuriamadai",
+      "Achchadipirambu",
+      "Sakkarakkottai",
+      "Vannivayal",
+      "Achchundanvayal",
+      "Landai",
+      "Kuriyur"
+     ]
+    },
+    {
+     "name": "Perungulam",
+     "villages": [
+      "Terbhogi",
+      "Kusavangudi",
+      "Valantaravai",
+      "Kumbaram",
+      "Karan",
+      "Rettaiyurani",
+      "Perungulam",
+      "Alagangulam"
+     ]
+    },
+    {
+     "name": "Mandapam",
+     "villages": [
+      "Attangarai",
+      "Kil Nagachchi",
+      "Pudumadam",
+      "Enmanamkondan",
+      "Pirappanvalasai",
+      "Nochiyurani",
+      "Sattakkonvalasai",
+      "Mandapam"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Rameswaram",
+   "firkas": [
+    {
+     "name": "Rameswaram",
+     "villages": [
+      "Pamban",
+      "Rameswaram"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Thiruvadanai",
+   "firkas": [
+    {
+     "name": "Tiruvadanai",
+     "villages": [
+      "Tottamangalam",
+      "Tiruvadanai",
+      "Arasur",
+      "Attur",
+      "Parur",
+      "Oyikkottai",
+      "Nagini",
+      "Ilayattanvayal",
+      "Pandukudi",
+      "Kiliyur",
+      "Anjukottai",
+      "Kadambakudi",
+      "Mavur",
+      "Adiyur"
+     ]
+    },
+    {
+     "name": "Mangalakkudi",
+     "villages": [
+      "Neyvayal",
+      "Tuttakudi",
+      "Palangulam",
+      "Kadambur",
+      "Nirkundram",
+      "Kattavilagam",
+      "Paganur",
+      "Kukkudi",
+      "Mangalakkudi",
+      "Sirumalaikkottai",
+      "Kattimangalam",
+      "Panichchakudi",
+      "Chittamangalam"
+     ]
+    },
+    {
+     "name": "Pullur",
+     "villages": [
+      "Nilamalagiyamangalam",
+      "Sirukambayur",
+      "Orur",
+      "Marungur",
+      "Pullur",
+      "Akkalur",
+      "Nagarikattan",
+      "Mallanur",
+      "Vattanam",
+      "Kaliyanagari",
+      "Machchur",
+      "Odavayal",
+      "Kodippangu",
+      "Muthuramalingapattanam"
+     ]
+    },
+    {
+     "name": "Tondi",
+     "villages": [
+      "Telur",
+      "Karungalakkudi",
+      "Velangudi",
+      "Tondi",
+      "Chinna Tondi",
+      "Thalirmarungur",
+      "Kadangudi",
+      "Sekkantidal",
+      "Kil Arumbur",
+      "Kil Panaiyur",
+      "Pattamangalam",
+      "Kulattur",
+      "Tiruvetriyur",
+      "Kadambanendal",
+      "Mugiltagam",
+      "Nambutalai",
+      "Kanattankadu",
+      "Puduppattanam",
+      "A.Manakkudi",
+      "Alikkudi"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Kilakarai",
+   "firkas": [
+    {
+     "name": "Uthirakosamangai",
+     "villages": [
+      "Ekkakudi",
+      "Panaikkulam",
+      "Malangudi",
+      "Mallal",
+      "Alangulam",
+      "Uttarakosamangai",
+      "Nallirukkai"
+     ]
+    },
+    {
+     "name": "Kilakkarai",
+     "villages": [
+      "Panaiyadiyendal",
+      "Velanur",
+      "Manikkaneri",
+      "Pullandai",
+      "Mayakulam",
+      "Kilakkarai",
+      "Kanjirangudi",
+      "Kulapatham",
+      "Idhampadal",
+      "Erwadi"
+     ]
+    },
+    {
+     "name": "Tiruppullani",
+     "villages": [
+      "Tiruppullani",
+      "Pallamorkulam",
+      "Kalari",
+      "Vellamarichchukkatti",
+      "Kudakkottai",
+      "Kalimankundu",
+      "Vannankundu",
+      "Periyapattanam",
+      "Regunathapuram"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Rajasingamangalam",
+   "firkas": [
+    {
+     "name": "Anandur",
+     "villages": [
+      "Rathanur",
+      "Anaiyarkottai",
+      "Sattanur",
+      "Anandur",
+      "Odakkarai",
+      "Govindamangalam",
+      "Tiruttervalai",
+      "Kokkurani",
+      "Settidal",
+      "Varavani",
+      "Sengudi"
+     ]
+    },
+    {
+     "name": "Rajasingamangalam",
+     "villages": [
+      "Karungudi",
+      "Gudalur",
+      "Arunuttimangalam",
+      "Kavvur",
+      "Pullamadai",
+      "Ramanathamadai",
+      "Rettaiyurani Villadivagai",
+      "Odaikkal",
+      "Bagavatimangalam",
+      "Kulamanikkam",
+      "Kallikkudi",
+      "Rajasingamangalam",
+      "Pettartevankottai"
+     ]
+    },
+    {
+     "name": "Solandur",
+     "villages": [
+      "Chitturvadi",
+      "Uppur",
+      "Uranangudi",
+      "Kalangappuli",
+      "Paranur",
+      "Alagartevankottai",
+      "Tumbadakkakottai",
+      "Ariyankottai",
+      "Attankudi",
+      "Sinangudi",
+      "Solandur",
+      "Karungudi",
+      "Tuttiyendal",
+      "Valamavur",
+      "Tiruppalaikkudi"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Kadaladi",
+   "firkas": [
+    {
+     "name": "S.Taraikudi",
+     "villages": [
+      "Tirumalugandankottai",
+      "T.Veppankulam",
+      "Avattandai",
+      "A.Nedungulam",
+      "T.Karisalkulam",
+      "Kokkarankottai",
+      "Kondunallanpatti",
+      "S.Tharaikudi"
+     ]
+    },
+    {
+     "name": "Sayalkudi",
+     "villages": [
+      "Kannirajapuram",
+      "Narippaiyur",
+      "Kutiraimoli",
+      "Mukkaiyur",
+      "Sayalkudi",
+      "Iruveli",
+      "S.Vagaikulam",
+      "A.Usilangulam",
+      "M.Karisalkulam"
+     ]
+    },
+    {
+     "name": "Appanur",
+     "villages": [
+      "K.Veppankulam",
+      "Appanur",
+      "Oruvanendal",
+      "Punavasal",
+      "Marandai",
+      "Orivayal"
+     ]
+    },
+    {
+     "name": "Kadaladi",
+     "villages": [
+      "Minangudi",
+      "Kadaladi",
+      "Kadugusandai",
+      "Periyakulam",
+      "Mariyur"
+     ]
+    },
+    {
+     "name": "Melaselvanur",
+     "villages": [
+      "Mel Kidaram",
+      "Mel Selvanur",
+      "Kil Selvanur",
+      "Kurichchikulam",
+      "Brahmanankulam",
+      "Sippikulam",
+      "Alavangulam",
+      "Kil Kidaram",
+      "Valinokkam",
+      "Tanichchiyam"
+     ]
+    },
+    {
+     "name": "Sikkal",
+     "villages": [
+      "Siraikkulam",
+      "Kirandai",
+      "Peikkulam",
+      "Panivasal",
+      "Keela Sikkal"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Kamuthi",
+   "firkas": [
+    {
+     "name": "Kamudi West",
+     "villages": [
+      "Mudimannarkottai",
+      "Neeravi",
+      "Neeravi Karisalkulam",
+      "Mela Ramanati",
+      "Keela Ramanati",
+      "Mandalamanikkam",
+      "Maraikkulam",
+      "K.Nedungulam",
+      "Mustackurichchi",
+      "Mutalnadu"
+     ]
+    },
+    {
+     "name": "Kamudi East",
+     "villages": [
+      "Kamudi",
+      "Sengappadai",
+      "Pakkuvetti",
+      "Tavasikkurichchi",
+      "Sambakkulam",
+      "Sadaiyanendal",
+      "Anaiyur",
+      "Peraiyur"
+     ]
+    },
+    {
+     "name": "Kovilangulam",
+     "villages": [
+      "Seemanendal",
+      "Pudukkottai",
+      "Kallikulam",
+      "Kovilankulam",
+      "O.Karisalkulam",
+      "K.Veppankulam",
+      "Ariyamangalam",
+      "M.Pudukkulam",
+      "Villanendal",
+      "Kombudi"
+     ]
+    },
+    {
+     "name": "Abiramam",
+     "villages": [
+      "Nagaratarkurichchi",
+      "Kakkudi",
+      "Kudakkulam",
+      "Eluvanur",
+      "Vallandai",
+      "A.Taraikkudi",
+      "T.Punavasal",
+      "Vangarupuram",
+      "Periyanaikulam",
+      "Achchankulam",
+      "Abiramam",
+      "Nattam"
+     ]
+    },
+    {
+     "name": "Perunali",
+     "villages": [
+      "Pammanendal",
+      "Mavilangai",
+      "Timmanadhapuram",
+      "T.Valasubramaniyapuram",
+      "Muthuramalingapuram",
+      "Perunali",
+      "Kadamangalam",
+      "Pontampuli",
+      "Idivilagi"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Mudukulathur",
+   "firkas": [
+    {
+     "name": "Melakudumalur",
+     "villages": [
+      "Tattanendal",
+      "Mela Kodumalur",
+      "Mel Kulam",
+      "Merku Kottagudi",
+      "Sadaikkanendal",
+      "Kil Kodumalur",
+      "Vikramapandiyapuram",
+      "Kuttadiyendal",
+      "Kila Kulam",
+      "Sattanur"
+     ]
+    },
+    {
+     "name": "Kilatuval",
+     "villages": [
+      "Kila Tuval",
+      "Sellur",
+      "Kolundurai",
+      "Tiruvarangam",
+      "Suvathan",
+      "Vengalakkurichchi",
+      "Vilangalattur",
+      "Mela Tuval"
+     ]
+    },
+    {
+     "name": "Mudukulattur North",
+     "villages": [
+      "Anaiseri",
+      "Manalur",
+      "Nallur",
+      "Kiranur",
+      "Pulvaykkulam",
+      "Mela Mudukulattur",
+      "Kila Mudukulattur"
+     ]
+    },
+    {
+     "name": "Kakkur",
+     "villages": [
+      "Kakkur",
+      "Puliyangudi",
+      "Posukkudi",
+      "Pirabakkalur",
+      "Karumal",
+      "Kumarakkurichchi"
+     ]
+    },
+    {
+     "name": "Teriruveli",
+     "villages": [
+      "Ulaiyur",
+      "Valanadu",
+      "Ilangakkur",
+      "Adankothankudi",
+      "Teriruveli",
+      "Puseri",
+      "Taliyarendal"
+     ]
+    },
+    {
+     "name": "Mudukulattur South",
+     "villages": [
+      "Ilanjembur",
+      "Kandilan",
+      "Vdhjp Enadi",
+      "Chitrangudi",
+      "Sonaippiriyankottai",
+      "Sendaneri",
+      "Mela Sirupodu",
+      "Kila Sirupodu"
+     ]
+    }
+   ]
+  }
+ ]
+}

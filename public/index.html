@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#123c56">
+  <meta name="robots" content="noindex, nofollow">
   <title>மக்கள் குறை தீர்க்கும் பிரிவு</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,6 +48,7 @@
     .topbar h1 { margin: 0; font-size: 1.15rem; line-height: 1.5; }
     .topbar p { margin: 3px 0 0; color: #d7e8f1; font-size: .88rem; }
     .topbar button { min-height: 40px; padding: 8px 12px; color: #123c56; background: #fff; }
+    .staff-name { font-size: .85rem; color: #d7e8f1; align-self: center; }
     main { width: min(100% - 28px, 720px); margin: 22px auto 48px; }
     .card { background: #fff; border-radius: 16px; padding: 20px; margin-bottom: 16px; box-shadow: 0 3px 14px #17364b0d; }
     .card h2 { margin: 0 0 16px; font-size: 1.12rem; }
@@ -65,6 +67,7 @@
       color: #172b3a;
       background: #fff;
     }
+    select:disabled, input:disabled { background: #f1f5f7; color: #7b8c97; }
     textarea { min-height: 88px; resize: vertical; }
     input:focus, textarea:focus, select:focus, button:focus-visible { outline: 3px solid #81c9e2; outline-offset: 2px; }
     .hint { margin: 7px 0 0; color: #546775; font-size: .88rem; }
@@ -96,10 +99,14 @@
     .receipt-title { border: 1.5px solid #222; text-align: center; padding: 4mm; font-size: 15pt; font-weight: 700; }
     .receipt-meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 4mm 0; font-weight: 600; }
     .receipt-details { margin: 0; padding-left: 8mm; }
-    .receipt-details li { padding: 1.3mm 0; overflow-wrap: anywhere; }
+    .receipt-details li { padding: 1.3mm 0; overflow-wrap: anywhere; white-space: pre-wrap; }
     .signature-row { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin-top: 5mm; }
     .signature { min-width: 45mm; text-align: center; padding-top: 12mm; border-bottom: 1px solid #222; }
     .receipt-foot { font-weight: 600; }
+    /* Long petitions use smaller type so both copies still fit on one A4 page. Text is never cut. */
+    .copy.size-m { font-size: 10pt; line-height: 1.45; }
+    .copy.size-s { font-size: 9pt; line-height: 1.35; min-height: 0; }
+    .copy.size-xs { font-size: 8pt; line-height: 1.3; min-height: 0; }
 
     @media (max-width: 520px) {
       .card { padding: 16px; }
@@ -118,7 +125,10 @@
       #receipt-screen { position: absolute; inset: 0; width: 100%; max-width: none; margin: 0; padding: 0; }
       .receipt-actions { display: none !important; }
       .receipt-paper { padding: 0; box-shadow: none; }
-      .copy { min-height: 137mm; break-inside: avoid; }
+      .copy { font-size: 10pt; line-height: 1.4; min-height: 0; break-inside: avoid; }
+      .copy .receipt-title { font-size: 13pt; padding: 3mm; }
+      .copy .signature { padding-top: 9mm; }
+      .copy.size-s, .copy.size-xs { min-height: 0; break-inside: auto; }
       .copy + .copy { break-before: auto; }
     }
   </style>
@@ -129,14 +139,19 @@
       <h1>மக்கள் குறை தீர்க்கும் பிரிவு</h1>
       <p>இராமநாதபுரம் மாவட்ட ஆட்சியர் அலுவலகம்</p>
     </div>
+    <span id="staff-name" class="staff-name"></span>
     <button id="logout-button" class="hidden" type="button">வெளியேறு</button>
   </header>
 
   <main id="login-screen">
     <section class="card">
       <h2>ஊழியர் உள்நுழைவு</h2>
-      <p class="hint">தொடர நான்கு இலக்க அலுவலக PIN-ஐ உள்ளிடவும்.</p>
+      <p class="hint">உங்கள் பெயர் மற்றும் நான்கு இலக்க PIN-ஐ உள்ளிடவும்.</p>
       <form id="login-form" novalidate>
+        <div class="field">
+          <label for="username">ஊழியர் பெயர்</label>
+          <input id="username" name="username" maxlength="40" autocomplete="username" autocapitalize="words">
+        </div>
         <div class="field">
           <label for="pin">4 இலக்க PIN</label>
           <input id="pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="current-password" required>
@@ -171,9 +186,21 @@
       <p class="hint">மனுவைப் படம் எடுத்து விவரங்களைத் தானாகப் பெறவும். பெறப்பட்ட விவரங்களைச் சரிபார்த்து திருத்தலாம்.</p>
       <input id="image-input" class="hidden" type="file" accept="image/*" capture="environment">
       <button id="camera-button" class="primary" type="button"><span class="camera-icon" aria-hidden="true">📷</span>மனுவை படம் எடு</button>
+      <button id="manual-button" class="secondary" type="button" style="margin-top:10px;width:100%">கையால் உள்ளிடு</button>
       <img id="image-preview" class="preview hidden" alt="படம் எடுத்த மனு">
       <p id="extract-status" role="status" aria-live="polite"></p>
       <div id="extract-error" class="error hidden" role="alert"></div>
+    </section>
+
+    <section class="card">
+      <h2>மனு தேடல்</h2>
+      <p class="hint">மனு எண் (உதா. GDP-261226-001) அல்லது தொலைபேசி எண்ணால் தேடி ரசீதை மீண்டும் அச்சிடலாம்.</p>
+      <div class="row">
+        <input id="find-input" type="text" maxlength="40" placeholder="மனு எண் அல்லது தொலைபேசி" autocomplete="off">
+        <button id="find-button" class="secondary" type="button">தேடு</button>
+      </div>
+      <div id="find-error" class="error hidden" role="alert"></div>
+      <div id="find-results" class="field"></div>
     </section>
 
     <section id="form-card" class="card hidden">
@@ -196,11 +223,37 @@
           <label for="issue">கோரிக்கை சுருக்கம்</label>
           <textarea id="issue" name="issue" maxlength="2000" required></textarea>
         </div>
+        <fieldset style="border:0;padding:0;margin:0 0 15px">
+          <legend style="font-weight:600;margin-bottom:7px">இட விவரம் (பட்டியலில் இருந்தால் மட்டும்)</legend>
+          <div class="field">
+            <label for="block">ஒன்றியம்</label>
+            <select id="block"></select>
+          </div>
+          <div class="field">
+            <label for="panchayat">கிராம ஊராட்சி</label>
+            <select id="panchayat" disabled></select>
+          </div>
+          <div class="field">
+            <label for="taluk">வட்டம்</label>
+            <select id="taluk"></select>
+          </div>
+          <div class="field">
+            <label for="firka">உள்வட்டம்</label>
+            <select id="firka" disabled></select>
+          </div>
+          <div class="field">
+            <label for="revenue-village">வருவாய் கிராமம்</label>
+            <select id="revenue-village" disabled></select>
+            <p class="hint">ஒன்றியம் அல்லது வட்டத்தில் வராத நகர்ப்புற மனுக்களுக்கு இவற்றைக் காலியாக விடவும்.</p>
+          </div>
+          <div id="location-error" class="error hidden" role="alert"></div>
+        </fieldset>
         <div class="field">
           <label for="department">மனுதாரர் அணுக வேண்டிய அலுவலர் / துறை</label>
           <select id="department" name="department" required></select>
         </div>
         <div id="submit-error" class="error hidden" role="alert"></div>
+        <button id="clear-button" class="danger" type="button" style="width:100%;margin-bottom:10px">படிவத்தை அழி</button>
         <button id="submit-button" class="primary" type="submit">மனுவைப் பதிவு செய்து ரசீது உருவாக்கு</button>
       </form>
     </section>
@@ -221,8 +274,14 @@
         "சுகாதாரத் துறை", "கல்வித் துறை", "சமூக நலத் துறை", "வேளாண்மைத் துறை",
         "மின்சார வாரியம்", "குடிநீர் வடிகால் வாரியம்", "கூட்டுறவுத் துறை", "மற்றவை"
       ];
+      const SESSION_KEY = "staffSession";
       const $ = (id) => document.getElementById(id);
-      const state = { pin: "", requestId: null, receipt: null, previewUrl: null };
+      const state = { session: null, requestId: null, receipt: null, previewUrl: null, locations: null };
+      const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+      // Older versions kept the PIN in sessionStorage; remove it.
+      sessionStorage.removeItem("staffPin");
+
       const departmentSelect = $("department");
       departments.forEach((department) => {
         const option = document.createElement("option");
@@ -251,24 +310,43 @@
         element.classList.add("hidden");
       }
 
+      function showLogin(message) {
+        $("app-screen").classList.add("hidden");
+        $("receipt-screen").classList.add("hidden");
+        $("logout-button").classList.add("hidden");
+        $("staff-name").textContent = "";
+        $("login-screen").classList.remove("hidden");
+        const messageElement = $("login-message");
+        messageElement.className = message ? "error" : "";
+        messageElement.textContent = message || "";
+      }
+
       function showApp() {
         $("login-screen").classList.add("hidden");
         $("receipt-screen").classList.add("hidden");
         $("app-screen").classList.remove("hidden");
         $("logout-button").classList.remove("hidden");
+        $("staff-name").textContent = state.session ? state.session.user : "";
+        loadLocations();
         loadTodayCount();
       }
 
+      // The session expired or was revoked. The petition on screen is kept so nothing typed is lost.
+      function sessionEnded() {
+        state.session = null;
+        sessionStorage.removeItem(SESSION_KEY);
+        showLogin("அமர்வு முடிந்தது. மீண்டும் உள்நுழையவும்; உள்ளிட்ட விவரங்கள் அப்படியே இருக்கும்.");
+      }
+
       function logout() {
-        sessionStorage.removeItem("staffPin");
-        state.pin = "";
+        state.session = null;
+        sessionStorage.removeItem(SESSION_KEY);
         if (state.previewUrl) URL.revokeObjectURL(state.previewUrl);
         state.previewUrl = null;
-        $("app-screen").classList.add("hidden");
-        $("receipt-screen").classList.add("hidden");
-        $("logout-button").classList.add("hidden");
-        $("login-screen").classList.remove("hidden");
+        clearPetitionUi();
+        $("username").value = "";
         $("pin").value = "";
+        showLogin("");
       }
 
       async function parseResponse(response) {
@@ -284,21 +362,25 @@
         return data;
       }
 
-      async function postJson(url, payload, retryable, includePin = true) {
+      async function postJson(url, payload, retryable, useSession = true) {
         if (!navigator.onLine) throw new Error("இணைய இணைப்பு இல்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.");
         let lastError;
         const attempts = retryable ? 3 : 1;
         for (let attempt = 0; attempt < attempts; attempt += 1) {
           try {
             const headers = { "Content-Type": "application/json" };
-            if (includePin && state.pin) headers["x-staff-pin"] = state.pin;
+            if (useSession && state.session) headers["x-staff-session"] = state.session.token;
             const response = await fetch(url, {
               method: "POST",
               headers,
               body: JSON.stringify(payload)
             });
+            if (useSession && response.status === 401) {
+              sessionEnded();
+              throw new Error("அமர்வு முடிந்தது. மீண்டும் உள்நுழையவும்.");
+            }
             if (retryable && response.status >= 500 && attempt + 1 < attempts) {
-              await new Promise((resolve) => setTimeout(resolve, 600 * (attempt + 1)));
+              await sleep(600 * (attempt + 1));
               continue;
             }
             return await parseResponse(response);
@@ -307,7 +389,7 @@
             if (!(error instanceof TypeError)) {
               throw error;
             }
-            if (attempt + 1 < attempts) await new Promise((resolve) => setTimeout(resolve, 600 * (attempt + 1)));
+            if (attempt + 1 < attempts) await sleep(600 * (attempt + 1));
           }
         }
         throw new Error(lastError && lastError.message ? `${lastError.message} மீண்டும் முயற்சிக்கவும்.` : "இணைய சேவையை அணுக முடியவில்லை. மீண்டும் முயற்சிக்கவும்.");
@@ -315,6 +397,7 @@
 
       $("login-form").addEventListener("submit", async (event) => {
         event.preventDefault();
+        const username = $("username").value.trim();
         const pin = $("pin").value.trim();
         const message = $("login-message");
         message.textContent = "";
@@ -325,9 +408,10 @@
         }
         setBusy($("login-button"), true, "சரிபார்க்கிறது...");
         try {
-          await postJson("/.netlify/functions/auth", { pin }, false, false);
-          state.pin = pin;
-          sessionStorage.setItem("staffPin", pin);
+          const result = await postJson("/.netlify/functions/auth", { username, pin }, false, false);
+          state.session = { token: result.token, user: result.user };
+          sessionStorage.setItem(SESSION_KEY, JSON.stringify(state.session));
+          $("pin").value = "";
           message.textContent = "";
           showApp();
         } catch (error) {
@@ -360,6 +444,186 @@
         }
       }
 
+      // ---- Location dropdowns (block -> panchayat, taluk -> firka -> revenue village) ----
+      function fillSelect(select, values, placeholder) {
+        select.replaceChildren();
+        const first = document.createElement("option");
+        first.value = "";
+        first.textContent = placeholder;
+        select.append(first);
+        values.forEach((value) => {
+          const option = document.createElement("option");
+          option.value = value;
+          option.textContent = value;
+          select.append(option);
+        });
+        select.value = "";
+      }
+
+      function findBlock(name) {
+        return state.locations ? state.locations.blocks.find((block) => block.name === name) : null;
+      }
+
+      function findTaluk(name) {
+        return state.locations ? state.locations.taluks.find((taluk) => taluk.name === name) : null;
+      }
+
+      function findFirka(talukName, firkaName) {
+        const taluk = findTaluk(talukName);
+        return taluk ? taluk.firkas.find((firka) => firka.name === firkaName) : null;
+      }
+
+      function resetLocationSelects() {
+        $("block").value = "";
+        $("taluk").value = "";
+        fillSelect($("panchayat"), [], "முதலில் ஒன்றியத்தைத் தேர்வு செய்யவும்");
+        $("panchayat").disabled = true;
+        fillSelect($("firka"), [], "முதலில் வட்டத்தைத் தேர்வு செய்யவும்");
+        $("firka").disabled = true;
+        fillSelect($("revenue-village"), [], "முதலில் உள்வட்டத்தைத் தேர்வு செய்யவும்");
+        $("revenue-village").disabled = true;
+        hideError($("location-error"));
+      }
+
+      async function loadLocations() {
+        if (state.locations) return;
+        try {
+          const response = await fetch("/data/locations.json", { cache: "no-cache" });
+          if (!response.ok) throw new Error("location list unavailable");
+          state.locations = await response.json();
+        } catch {
+          state.locations = null;
+          showError($("location-error"), "இடப் பட்டியலை ஏற்ற முடியவில்லை. பக்கத்தைப் புதுப்பிக்கவும்.");
+          return;
+        }
+        fillSelect($("block"), state.locations.blocks.map((block) => block.name), "ஒன்றியத்தைத் தேர்வு செய்யவும்");
+        fillSelect($("taluk"), state.locations.taluks.map((taluk) => taluk.name), "வட்டத்தைத் தேர்வு செய்யவும்");
+      }
+
+      $("block").addEventListener("change", () => {
+        const block = findBlock($("block").value);
+        fillSelect($("panchayat"), block ? block.panchayats : [], "கிராம ஊராட்சியைத் தேர்வு செய்யவும்");
+        $("panchayat").disabled = !block;
+      });
+
+      $("taluk").addEventListener("change", () => {
+        const taluk = findTaluk($("taluk").value);
+        fillSelect($("firka"), taluk ? taluk.firkas.map((firka) => firka.name) : [], "உள்வட்டத்தைத் தேர்வு செய்யவும்");
+        $("firka").disabled = !taluk;
+        fillSelect($("revenue-village"), [], "முதலில் உள்வட்டத்தைத் தேர்வு செய்யவும்");
+        $("revenue-village").disabled = true;
+      });
+
+      $("firka").addEventListener("change", () => {
+        const firka = findFirka($("taluk").value, $("firka").value);
+        fillSelect($("revenue-village"), firka ? firka.villages : [], "வருவாய் கிராமத்தைத் தேர்வு செய்யவும்");
+        $("revenue-village").disabled = !firka;
+      });
+
+      function currentLocation() {
+        return {
+          block: $("block").value,
+          panchayat: $("panchayat").value,
+          taluk: $("taluk").value,
+          firka: $("firka").value,
+          revenueVillage: $("revenue-village").value
+        };
+      }
+
+      function locationProblem(location) {
+        const blockMessage = "ஒன்றியம் தேர்வு செய்திருந்தால் கிராம ஊராட்சியையும் தேர்வு செய்யவும்.";
+        const talukMessage = "வட்டம் தேர்வு செய்திருந்தால் உள்வட்டம் மற்றும் வருவாய் கிராமத்தையும் தேர்வு செய்யவும்.";
+        if ((location.block && !location.panchayat) || (!location.block && location.panchayat)) return blockMessage;
+        if ((location.taluk || location.firka || location.revenueVillage) && (!location.taluk || !location.firka || !location.revenueVillage)) return talukMessage;
+        return "";
+      }
+
+      function clearPetitionUi() {
+        state.requestId = null;
+        $("petition-form").reset();
+        resetLocationSelects();
+        $("form-card").classList.add("hidden");
+        $("image-preview").classList.add("hidden");
+        $("image-preview").removeAttribute("src");
+        if (state.previewUrl) URL.revokeObjectURL(state.previewUrl);
+        state.previewUrl = null;
+        $("extract-status").textContent = "";
+        hideError($("extract-error"));
+        hideError($("submit-error"));
+        $("find-input").value = "";
+        $("find-results").replaceChildren();
+        hideError($("find-error"));
+      }
+
+      function openBlankForm() {
+        clearPetitionUi();
+        $("form-card").classList.remove("hidden");
+        $("extract-status").textContent = "விவரங்களை உள்ளிட்டு சரிபார்க்கவும்.";
+        $("form-card").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      $("manual-button").addEventListener("click", openBlankForm);
+      $("clear-button").addEventListener("click", () => {
+        if (window.confirm("படிவத்தில் உள்ள விவரங்களை அழிக்கவா?")) clearPetitionUi();
+      });
+
+      function showFindRecord(record) {
+        state.receipt = record;
+        renderReceipt(record);
+        $("app-screen").classList.add("hidden");
+        $("receipt-screen").classList.remove("hidden");
+        window.scrollTo(0, 0);
+      }
+
+      async function searchPetitions() {
+        const query = $("find-input").value.trim();
+        const list = $("find-results");
+        hideError($("find-error"));
+        list.replaceChildren();
+        if (!query) {
+          showError($("find-error"), "மனு எண் அல்லது தொலைபேசி எண்ணை உள்ளிடவும்.");
+          return;
+        }
+        setBusy($("find-button"), true, "தேடுகிறது...");
+        try {
+          const result = await postJson("/.netlify/functions/sheet", { action: "find", query }, true);
+          if (!result.results.length) {
+            const empty = document.createElement("p");
+            empty.className = "hint";
+            empty.textContent = "பொருந்தும் மனு எதுவும் கிடைக்கவில்லை.";
+            list.append(empty);
+            return;
+          }
+          result.results.forEach((record) => {
+            const item = document.createElement("div");
+            item.className = "field";
+            const title = document.createElement("strong");
+            title.textContent = `${record.token} · ${record.name}`;
+            const meta = document.createElement("p");
+            meta.className = "hint";
+            meta.textContent = `${displayDate(record.date)} · ${record.department} · பதில் கெடு: ${displayDate(record.dueDate)}`;
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "secondary";
+            button.textContent = "ரசீதை மீண்டும் அச்சிடு";
+            button.addEventListener("click", () => showFindRecord(record));
+            item.append(title, meta, button);
+            list.append(item);
+          });
+        } catch (error) {
+          showError($("find-error"), error.message || "தேட முடியவில்லை. மீண்டும் முயற்சிக்கவும்.");
+        } finally {
+          setBusy($("find-button"), false, "தேடு");
+        }
+      }
+      $("find-button").addEventListener("click", searchPetitions);
+      $("find-input").addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          searchPetitions();
+        }
+      });
+
       const imageInput = $("image-input");
       $("camera-button").addEventListener("click", () => imageInput.click());
 
@@ -379,6 +643,8 @@
         });
       }
 
+      // Images are scaled so the longest side is 1200 px and saved as JPEG at 75% quality.
+      // That keeps handwriting readable and stays well inside the AI service's image limits.
       async function compressImage(file) {
         const image = await loadImage(file);
         const scale = Math.min(1, 1200 / Math.max(image.naturalWidth, image.naturalHeight));
@@ -395,14 +661,14 @@
           throw new Error("படத்தை அனுப்ப முடியாத அளவு பெரியதாக உள்ளது. மீண்டும் படம் எடுக்கவும்.");
         }
         return new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onload = () => resolve({
-              data: String(reader.result).split(",")[1],
-              mimeType: "image/jpeg",
-              preview: URL.createObjectURL(blob)
-            });
-            reader.onerror = () => reject(new Error("படத்தைப் படிக்க முடியவில்லை."));
-            reader.readAsDataURL(blob);
+          const reader = new FileReader();
+          reader.onload = () => resolve({
+            data: String(reader.result).split(",")[1],
+            mimeType: "image/jpeg",
+            preview: URL.createObjectURL(blob)
+          });
+          reader.onerror = () => reject(new Error("படத்தைப் படிக்க முடியவில்லை."));
+          reader.readAsDataURL(blob);
         });
       }
 
@@ -411,6 +677,7 @@
         if (!file) return;
         hideError($("extract-error"));
         $("form-card").classList.add("hidden");
+        state.requestId = null;
         $("extract-status").innerHTML = '<span class="spinner" aria-hidden="true"></span>படத்தைத் தயாரித்து மனுவைப் படிக்கிறது...';
         $("camera-button").disabled = true;
         try {
@@ -419,10 +686,11 @@
           state.previewUrl = image.preview;
           $("image-preview").src = image.preview;
           $("image-preview").classList.remove("hidden");
+          // Not retried here: the server already retries, and each call costs an AI request.
           const result = await postJson("/.netlify/functions/extract", {
             data: image.data,
             mimeType: image.mimeType
-          }, true);
+          }, false);
           const details = result.details;
           $("name").value = details.name || "";
           $("phone").value = details.phone || "";
@@ -459,6 +727,12 @@
           showError($("submit-error"), "பதில் காலம் 1 முதல் 365 நாட்களுக்குள் இருக்க வேண்டும்.");
           return;
         }
+        const location = currentLocation();
+        const problem = locationProblem(location);
+        if (problem) {
+          showError($("submit-error"), problem);
+          return;
+        }
         if (!state.requestId) state.requestId = crypto.randomUUID();
         const payload = {
           action: "submit",
@@ -468,7 +742,8 @@
           phone,
           address: $("address").value.trim(),
           issue: $("issue").value.trim(),
-          department: $("department").value
+          department: $("department").value,
+          location
         };
         if (!payload.name || !payload.address || !payload.issue) {
           showError($("submit-error"), "பெயர், முகவரி மற்றும் கோரிக்கை விவரங்களை நிரப்பவும்.");
@@ -502,14 +777,36 @@
         }[character]));
       }
 
+      function locationText(location) {
+        if (!location) return "";
+        const parts = [];
+        if (location.block) parts.push(`ஒன்றியம்: ${location.block}`);
+        if (location.panchayat) parts.push(`கிராம ஊராட்சி: ${location.panchayat}`);
+        if (location.taluk) parts.push(`வட்டம்: ${location.taluk}`);
+        if (location.firka) parts.push(`உள்வட்டம்: ${location.firka}`);
+        if (location.revenueVillage) parts.push(`வருவாய் கிராமம்: ${location.revenueVillage}`);
+        return parts.join(" · ");
+      }
+
+      // Long text is printed in smaller type, never cut off.
+      function sizeClass(data) {
+        const length = String(data.issue || "").length + String(data.address || "").length + locationText(data.location).length;
+        if (length > 1500) return "size-xs";
+        if (length > 900) return "size-s";
+        if (length > 400) return "size-m";
+        return "";
+      }
+
       function makeCopy(data, label) {
-        return `<section class="copy">
+        const location = locationText(data.location);
+        return `<section class="copy ${sizeClass(data)}">
           <div class="copy-label">${label}</div>
           <div class="receipt-title">மக்கள் குறை தீர்க்கும் பிரிவு</div>
           <div class="receipt-meta"><span>மனு எண்: ${escapeHtml(data.token)}</span><span>நாள்: ${escapeHtml(displayDate(data.date))}</span></div>
           <ol class="receipt-details">
             <li><strong>மனுதாரர் பெயர்:</strong> ${escapeHtml(data.name)}</li>
             <li><strong>முகவரி:</strong> ${escapeHtml(data.address)}</li>
+            ${location ? `<li><strong>இட விவரம்:</strong> ${escapeHtml(location)}</li>` : ""}
             <li><strong>தொலைபேசி எண்:</strong> ${escapeHtml(data.phone)}</li>
             <li><strong>கோரிக்கை விவரம் தொகுப்பு:</strong> ${escapeHtml(data.issue)}</li>
             <li><strong>மனுதாரர் அணுக வேண்டிய அலுவலரின் விவரம்:</strong> ${escapeHtml(data.department)}</li>
@@ -530,6 +827,7 @@
         $("receipt-screen").classList.add("hidden");
         $("app-screen").classList.remove("hidden");
         $("petition-form").reset();
+        resetLocationSelects();
         $("form-card").classList.add("hidden");
         $("image-preview").classList.add("hidden");
         $("extract-status").textContent = "";
@@ -544,10 +842,15 @@
       window.addEventListener("offline", updateNetworkNotice);
       updateNetworkNotice();
 
-      const savedPin = sessionStorage.getItem("staffPin");
-      if (savedPin && /^\d{4}$/.test(savedPin)) {
-        state.pin = savedPin;
-        showApp();
+      resetLocationSelects();
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
+        if (saved && typeof saved.token === "string" && typeof saved.user === "string") {
+          state.session = saved;
+          showApp();
+        }
+      } catch {
+        sessionStorage.removeItem(SESSION_KEY);
       }
     })();
   </script>
